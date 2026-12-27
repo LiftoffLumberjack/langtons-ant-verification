@@ -8,6 +8,16 @@ Start with the 13-square or the 15-square configuration specified on page 2. Pic
 
 Of the roughly 4R² choices, only order R avoid that highway. The number that preserve complete coverage is also of order R. The exact set of exceptions remains open.
 
+## Read the definitions and theorem statements
+
+[Definitions.lean](Definitions.lean) contains the seven requested definitions, both starting boards and the supporting definitions, including the highway count `H`. The last two `#check` commands show the propositions proved by [`both` and `fromMillion`](DensityOne.lean). You can inspect the entire chain from the ant’s moves to those propositions here on GitHub.
+
+- `Covers` means every lattice site is visited at some time. `Misses` means the modified walk never enters the specified translating highway. An exception to highway escape need not be classified as a complete cover.
+- `E` counts initially white sites in the centered box. Of these, `H` produce a highway, `N` avoid it and `C` preserve coverage. Thus `H + N = E` and `C ≤ N`.
+- `DensityOne` says that for each positive integer k, the fraction H/E eventually exceeds 1 − 1/k and stays above it. `Million` says that H/E exceeds 624/625 (99.84%) for every integer radius of at least one million.
+
+Run `lean Definitions.lean` with Lean 4.19.0 to type-check this standalone reading copy. The full proof replay uses the unchanged archive below.
+
 ## Replay the Lean proof
 
 [Full Lean source and inputs](Ant-Density-One-Lean.zip?raw=true) · [Replay evidence and separate C checker](Ant-Density-Replay.zip?raw=true) · [Checksums](SHA256SUMS) · [Theorem statements](DensityOne.lean) · [Full replay log](full-replay.log)

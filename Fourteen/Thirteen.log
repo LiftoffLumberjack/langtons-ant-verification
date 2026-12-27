@@ -1,0 +1,2 @@
+'Ant.thirteen' does not depend on any axioms
+'Ant.exactly_one_hole' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

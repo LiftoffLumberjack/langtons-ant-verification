@@ -1,0 +1,13 @@
+Lap    0 | 0 first contacts | 0 highway checks
+Lap  100 | 12 first contacts | 12 highway checks
+Lap  200 | 31212 first contacts | 31212 highway checks
+Lap  300 | 152512 first contacts | 47406 highway checks
+Lap  400 | 393812 first contacts | 47811 highway checks
+Lap  500 | 755112 first contacts | 48216 highway checks
+Lap  600 | 1236412 first contacts | 52840 highway checks
+Lap  700 | 1837712 first contacts | 53245 highway checks
+Lap  800 | 2559012 first contacts | 60761 highway checks
+Lap  900 | 3400312 first contacts | 61166 highway checks
+Lap 1000 | 4361612 first contacts | 61571 highway checks
+Lap 1100 | 5442912 first contacts | 73383 highway checks
+PASS | 5442912 first contacts, 73383 highways, 3263339626 branch moves

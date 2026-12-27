@@ -1,0 +1,16 @@
+Baseline  | 1688 labels, 1219 base sites, 174 discrepancies, 207 safe images
+Block step exit  mod4  intervals  anchor  low/high crossings  guard
+    2   12   SW  0,0      1336     6484       10/10           26
+    4    0   SW  3,2      1573     4710        3/10           19
+    4   12   SE  3,0      1252     6328       10/10           26
+    6   12   NE  3,3      1439     6168       10/10           26
+    7    0   NE  0,3      1773     4550        3/10           19
+    7   12   NW  0,1      1393     6168       10/10           26
+    8    0   NW  0,2      1573     4710        3/10           19
+    8   12   SW  2,2      1252     6328       10/10           26
+   10   12   SE  1,2      1336     6484       10/10           26
+Replay | 27 full window checks, 10818653 ordinary steps
+For n >= 202, the original thresholds give 12*n-1793 sites.
+For n >= 82, the shorter thresholds give 12*n-713 sites.
+Direction lower bounds: NE 1/32, NW 3/128, SE 1/64, SW 3/128
+PASS | lower limit for permanent escape >= 3/32

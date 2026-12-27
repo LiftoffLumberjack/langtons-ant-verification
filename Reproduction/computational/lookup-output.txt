@@ -1,0 +1,2 @@
+All times, headings and colors match for 6,561 sites through 200,000 moves.
+All four contact formulas also match the site index through n = 10^30 (sampled).

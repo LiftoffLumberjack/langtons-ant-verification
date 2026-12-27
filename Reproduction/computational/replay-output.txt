@@ -1,0 +1,1 @@
+Map checked from move zero. 10098 highways, 88 returns, 15 original black cells. PASS

@@ -1,0 +1,5 @@
+Extra marks tested: 10186
+Escapes by direction: {'NE': 2317, 'NW': 2499, 'SE': 2220, 'SW': 3062}
+Complete coverage after detour: 88
+Detours grouped by added time: {-28: 21, 4: 1, 12: 21, 16: 45}
+PASS

@@ -1,0 +1,9 @@
+Coverage verified on 76176 representatives. Min 1. Max 13 only at origin.
+Finite histogram (representatives, not a density): {1: 200, 2: 17447, 3: 597, 4: 36142, 5: 926, 6: 18649, 7: 738, 8: 868, 9: 335, 10: 2, 11: 135, 12: 136, 13: 1}
+SE verified. First read at 256 n^2 + 1624 n + 2130
+SW verified. First read at 256 n^2 + 1816 n + 2797
+NE verified. First read at 256 n^2 + 1944 n + 3283
+NW verified. First read at 256 n^2 + 2008 n + 3480
+Four rays verified. Extra NE case (4,9) checked. Offset 174. Period 104.
+Highway word: LRLLRRRRLLRLLRRRRLLRRRRLLRLRRRRLRLLLLRRRRLRRLRRRRLLLLRLRRRRLRRRRLLLLRLRRRRLRLLRRLLLLRRLLRRRRLLRRLRLLRLLR
+Reverse verified. Net +12 per 104. Combined visit bound 32.

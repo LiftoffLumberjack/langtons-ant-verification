@@ -1,0 +1,9 @@
+Mark (11, 5) increment (4, 4) replaces 143 reads by 159 net 16
+Mark (-6, 9) increment (-4, 4) replaces 143 reads by 159 net 16
+Mark (-12, -12) increment (-4, -4) replaces 143 reads by 159 net 16
+Mark (9, -14) increment (4, -4) replaces 143 reads by 159 net 16
+Mark (-12, -2) increment (-4, 0) replaces 31 reads by 43 net 12
+Mark (-11, -2) increment (-4, 0) replaces 49 reads by 21 net -28
+Mark (-1, -14) increment (0, -4) replaces 31 reads by 43 net 12
+Mark (-1, -13) increment (0, -4) replaces 49 reads by 21 net -28
+All eight families preserve full coverage.

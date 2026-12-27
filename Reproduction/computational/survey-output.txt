@@ -1,0 +1,7 @@
+Testing 10186 possible added marks.
+? 88
+NE 2317
+SE 2220
+SW 3062
+NW 2499
+Maximum steps to certificate among confirmed cases 263536

@@ -1,0 +1,6 @@
+Baseline moves 68140440
+Visited 16008001 cells in Q_2000, covered at t=64363980
+Strip predictions tested 315, 24 repeats from predicted offset
+Trigger positions tested 2048, 128 repeats after each transition
+Visit histogram (0..13): 0 2995 3980042 8981 7971044 13969 3998012 10986 12977 4994 2 1999 1999 1
+PASS

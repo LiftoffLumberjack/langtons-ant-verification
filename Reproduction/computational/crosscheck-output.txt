@@ -1,0 +1,8 @@
+PASS: all 21632 regions, including 3200 unbounded regions (boundaries overlap).
+Every site has 1 to 13 visits. The origin alone has 13.
+PASS: NW for every n >= 0. Contact = 256n^2 + 2008 n + 3480
+PASS: NE for every n >= 0. Contact = 256n^2 + 1944 n + 3283
+PASS: SW for every n >= 0. Contact = 256n^2 + 1816 n + 2797
+PASS: SE for every n >= 0. Contact = 256n^2 + 1624 n + 2130
+PASS: four escape directions, onset 174 moves after contact, least period 104.
+Scope excludes the density bound, survey, detours and reverse construction.

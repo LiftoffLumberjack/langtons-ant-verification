@@ -1,0 +1,44 @@
+Running verify.py compare
+PASS file hashes
+PASS controls/reconcile.log
+PASS compare
+Running results.py
+9f singletons and rays 179 18
+ retained coordinate 25 gaps 116 max radius 37
+ retained coordinate 29 gaps 134 max radius 41
+9f prefix 40 39 last witness 2127
+9f D 4014 states 451 minimum 9 leaves 0 1
+9g singletons and rays 181 18
+ retained coordinate 25 gaps 118 max radius 37
+ retained coordinate 29 gaps 136 max radius 41
+9g prefix 40 39 last witness 2119
+9g D 4006 states 1350 minimum 9 leaves 00 010 0110 0111 1000 1001 101 110 11100 111010 111011 1111
+Band counts {4: 10, 5: 11} [344, 313, 139]
+9f 0 poses 6050 400 138 0 150 46 537185019 14256
+9f 28 poses 6050 414 55 0 172 19 269020257 12772
+9g 0 poses 6050 462 197 0 150 49 793386525 12965
+9g 28 poses 6050 531 193 2 229 19 329446232 13584
+PASS tables and finite certificates
+Running check_tail.py inputs
+9f cut 1030 events 25302 links 66139 exceptional visits [[1013, 1017, 1021, 1029], [1025]]
+9g cut 1022 events 25294 links 66123 exceptional visits [[1013, 1017, 1021], []]
+PASS common tail across 5921 classes and 24272 event polynomials
+PASS first common cut 1030/1022 at (-3,-5) south, preceding turns L/R
+PASS positive quadrant filled except for 7 fixed sites on each board
+Running verify.py review
+PASS file hashes
+PASS controls/demo.log
+PASS controls/window.log
+PASS chart/proof/audit_chart.log
+PASS chart/proof/challenge.log
+PASS strip/proof/receipt.txt
+Rebuilding the independent solver and replaying both targets for each reference
+toy.log TOY PASS 69120 78732 1665 312 310
+9f-0.log PASS 150 537185019 2910524 2102211 14256
+9g-28.log PASS 229 329446232 2299052 1712797 13584
+9f-28.log PASS 172 269020257 1807910 1345438 12772
+9g-0.log PASS 150 793386525 4962484 3654101 12965
+9g-0-west.log WEST-ONLY 56 337416 2878 2448 6216
+9g-28-west.log WEST-ONLY 71 25023 160 141 6124
+PASS review
+PASS article checks and review

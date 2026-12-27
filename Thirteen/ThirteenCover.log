@@ -1,0 +1,7 @@
+'Ant.thirteen' does not depend on any axioms
+'Ant.once_attained' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.old_gap_times' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.every_square' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.thirteen_cover' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.exact_visits' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.sharp_attained' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

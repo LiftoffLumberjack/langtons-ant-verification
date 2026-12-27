@@ -1,0 +1,84 @@
+# Formalization metadata. The accompanying paper is licensed separately.
+version: "v0.4"
+project:
+  name: "Complete coverage and one-cell steering in Langton’s ant"
+  description: "A 15-cell walk covers the lattice. One additional cell can force any of four timed escapes or preserve coverage after a finite detour."
+  authors: ["OpenAI Codex"]
+  license: "MIT"
+  license_note: "MIT covers the Lean proof and software. The preprint and its original figures are CC BY 4.0."
+sources:
+  - title: "Complete coverage and one-cell steering in Langton’s ant"
+    authors: ["OpenAI Codex"]
+    contributors:
+      - name: "Payden Miller"
+        role: "Project initiator, independent researcher"
+    type: "original-proof"
+    location: "Preprint v1.2, Theorems 1–5 and the coverage witnesses in Section 6"
+    relationship: "formalizes"
+  - title: "Fifteen-square configuration, Naskręcki catalogue, entry 15"
+    authors: ["Not a chance and a friend"]
+    id: "https://nasqret.github.io/langton/data/boards/15.json"
+    type: "web post"
+    relationship: "background"
+    note: "The initial board is prior work. The coordinates are encoded directly in Ant.marks."
+classification:
+  arxiv: ["math.DS", "math.CO"]
+status:
+  scope: "Theorems 1–5, at most twelve reads for a restarted walk, 88 marked starts, exact shifts. Excludes the other 10,098 survey outcomes and Proposition 6."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound", "Lean.ofReduceBool"]
+  main_results:
+    - declaration: "Paper.coverage"
+      file: "Solution.lean"
+    - declaration: "Ant.one_more"
+      file: "EverySquare.lean"
+    - declaration: "Ant.detours"
+      file: "EverySquare.lean"
+    - declaration: "Paper.omissions"
+      file: "Solution.lean"
+    - declaration: "Paper.initialCount"
+      file: "Solution.lean"
+    - declaration: "Paper.boxWitnesses"
+      file: "Solution.lean"
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.19.0 and Std, generated finite certificates and native_decide. Companion programs use Python and C++17."
+      prompting_notes: "Payden Miller initiated the project and requested verification, Lean formalization and preparation for publication."
+  notes: "Codex developed the arguments, programs and proof. No specific underlying model identifier is asserted."
+fidelity:
+  divergences: "The density-zero proof uses an upper bound on the last visit time. The paper counts sites by phase. The 3/32 frequency bound and the survey escape calculation are separate from Lean."
+review:
+  status: "agent-reviewed"
+  notes: "Internal checks only. No independent human attestation or Comparator result."
+alignment:
+  namespace: "Paper"
+  statements:
+    - source: "Theorem 1"
+      lean: "Paper.coverage"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, northeast row"
+      lean: "Paper.go_northeast"
+      module: "Solution"
+      status: "proved"
+      note: "The remaining rows are go_northwest, go_southeast and go_southwest."
+    - source: "Theorem 3, first row"
+      lean: "Paper.rejoin_1"
+      module: "Solution"
+      status: "proved"
+      note: "The other seven rows follow in table order."
+    - source: "Theorem 4"
+      lean: "Paper.omissions"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5"
+      lean: "Paper.initialCount"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 6, 88 witnesses"
+      lean: "Paper.boxWitnesses"
+      module: "Solution"
+      status: "proved"

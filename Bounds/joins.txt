@@ -1,0 +1,9 @@
+Certified (-15, -9) + (-4, -4) k for k >= 0
+Certified (4, -13) + (4, -4) k for k >= 0
+Certified (-13, 10) + (-4, 4) k for k >= 0
+Certified (10, 8) + (4, 4) k for k >= 0
+Certified (-8, -15) + (0, -4) k for k >= 0
+Certified (-8, -14) + (0, -4) k for k >= 0
+Certified (10, -2) + (4, 0) k for k >= 0
+Certified (9, -2) + (4, 0) k for k >= 0
+Certified all eight rays and eight single placements.

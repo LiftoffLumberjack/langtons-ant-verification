@@ -1,0 +1,47 @@
+t=1500 first=0 second=0 families=0 longest=8944 steps=8944
+t=2000 first=0 second=0 families=0 longest=8944 steps=8944
+t=2500 first=0 second=0 families=0 longest=8944 steps=8944
+t=3000 first=0 second=0 families=0 longest=8944 steps=8944
+t=3500 first=0 second=0 families=0 longest=8944 steps=8944
+t=4000 first=0 second=0 families=0 longest=8944 steps=8944
+t=4500 first=0 second=0 families=0 longest=8944 steps=8944
+t=5000 first=0 second=0 families=0 longest=8944 steps=8944
+t=5500 first=0 second=0 families=0 longest=8944 steps=8944
+t=6000 first=0 second=0 families=0 longest=8944 steps=8944
+t=6500 first=0 second=0 families=0 longest=8944 steps=8944
+t=7000 first=0 second=0 families=0 longest=8944 steps=8944
+t=7500 first=0 second=0 families=0 longest=8944 steps=8944
+t=8000 first=0 second=0 families=0 longest=8944 steps=8944
+t=8500 first=0 second=0 families=0 longest=8944 steps=8944
+t=9000 first=0 second=0 families=0 longest=8944 steps=8944
+t=9500 first=0 second=0 families=0 longest=8944 steps=8944
+t=10000 first=0 second=0 families=0 longest=8944 steps=8944
+t=10500 first=0 second=0 families=0 longest=8944 steps=8944
+t=11000 first=0 second=0 families=0 longest=8944 steps=8944
+t=11500 first=0 second=0 families=0 longest=8944 steps=8944
+t=12000 first=0 second=0 families=0 longest=8944 steps=8944
+contact=12018
+contact=12019
+contact=12020
+contact=12032
+contact=12033
+contact=12034
+contact=12037
+contact=12043
+contact=12050
+contact=12051
+contact=12052
+contact=12060
+contact=12061
+contact=12062
+contact=12065
+contact=12066
+contact=12067
+contact=12075
+contact=12076
+contact=12077
+contact=12080
+contact=12094
+left=22 right=462 middle=0
+deferred=2
+AUDIT t=12103 first=22 second=484 families=484 longest=149159 steps=4698512

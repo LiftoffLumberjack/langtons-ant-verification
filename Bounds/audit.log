@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Replay.lean
+'Exclusion.full_ok' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Exclusion.indices_ok' depends on axioms: [propext, Lean.ofReduceBool]
+Theorem.lean
+'Exclusion.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exclusion.proper_idx' depends on axioms: [propext, Quot.sound]
+'Exclusion.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exclusion.use_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exclusion.proper_highway' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Exclusion.proper_subset_cannot_cover' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Exclusion.corridor_exclusion' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Source file SHA-256 digests
+1e1f1abcf2b17c2016aa4d95c760ebd1c54f57d56e817515527ead60c3b5c0c5  Proof.lean
+da348a04d0f8dffcfa2844bbfd290d59e50c45f50a815940b126caaa1471b42a  Sound.lean
+911aec1eeaf5151a9d1dad849970c4c378f481fca3300d119758208dff6520f2  Region.lean
+48e4bca45f48e3aa3fba5aff061fe32f511fac58f1b9598b3ff3f994fedc42f1  Corridor.lean
+53a6e9e28d1b9ccfaef76c07a2f2d44b47040627ba748efdc6b6765444b70889  Replay.lean
+2a89777dd17d041c31168c0bb372f13818b43c61816a6a68a28630512da29d80  Theorem.lean

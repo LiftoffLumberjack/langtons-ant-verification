@@ -1,0 +1,4 @@
+Distinct initial reads 1376
+side 3 shapes 400 before-F 634067 before-M 945951 F-to-M 311884 families 11168 wide-before-F 0
+side 4 shapes 956 before-F 1558627 before-M 3244816 F-to-M 1686189 families 28188 wide-before-F 0
+side 5 shapes 4780 before-F 8058268 before-M 11025004 F-to-M 2966736 families 150748 wide-before-F 6499641

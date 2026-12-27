@@ -1,0 +1,9 @@
+{
+  "3-early.txt": "side=3 count=0 shapes=400 pointed=1952\nPASS cycles=28 mode=1 finite=945951 families=0 max=228964 steps=6300507648\n",
+  "3-families.txt": "side=3 count=0 shapes=400 pointed=1952\ndeferred=304 extra=2457 max_shift=39 max_stride=1\nPASS cycles=28 mode=2 finite=0 families=11168 max=168448 steps=218212864\n",
+  "4-early.txt": "side=4 count=4 shapes=956 pointed=3824\nPASS cycles=60 mode=1 finite=3244816 families=0 max=212783 steps=22305840128\n",
+  "4-families.txt": "side=4 count=4 shapes=956 pointed=3824\ndeferred=10 extra=51 max_shift=8 max_stride=1\nPASS cycles=60 mode=2 finite=0 families=28188 max=170623 steps=216110080\n",
+  "5-early.txt": "side=5 count=4 shapes=3824 pointed=15296\nPASS cycles=20 mode=4 finite=6499641 families=0 max=208019 steps=39359991296\n",
+  "5-families.txt": "side=5 count=4 shapes=4780 pointed=19120\ndeferred=15495 extra=109515 max_shift=64 max_stride=1\nPASS cycles=20 mode=2 finite=0 families=150748 max=255232 steps=6257610496\n",
+  "5-middle.txt": "side=5 count=4 shapes=4780 pointed=19120\nPASS cycles=20 mode=3 finite=2966736 families=0 max=225896 steps=24866542336\n"
+}

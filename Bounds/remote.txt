@@ -1,0 +1,28 @@
+phase,offset,dx,dy,minimum_score
+13,208,-2,-2,0
+14,416,-2,-2,-2
+15,3848,2,-2,-24
+27,520,-2,-2,0
+28,6448,-2,-2,-46
+29,12688,-2,2,-68
+32,8424,-2,2,-24
+38,5928,-2,2,-28
+45,2080,2,-2,-30
+46,728,2,-2,-9
+47,832,2,-2,-9
+55,6552,-2,2,-48
+56,7592,-2,2,-28
+57,728,2,-2,-1
+60,2496,-2,-2,-36
+61,32656,-2,-2,-49
+62,7488,-2,2,-48
+70,8528,-2,-2,-10
+71,15808,-2,2,-32
+75,3744,-2,-2,-18
+89,312,-2,-2,0
+PASS. The only remaining phase is 72, offset (-2, -8)
+All ordinary scattering reads after contact have gap at most 60.
+Arm u low 25 cut 94 high 101 lateral 71
+Arm u low 93 cut 94 high 101 lateral 71
+Arm z low 82 cut 83 high 108 lateral 71
+PASS. R=87 and diagonal gap=71.

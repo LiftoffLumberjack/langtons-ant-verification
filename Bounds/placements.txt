@@ -1,0 +1,21 @@
+listed=17 pointed=1408
+exception 3 rot=0 shift=0,0 contact=6
+exception 4 rot=0 shift=0,0 contact=6
+exception 5 rot=0 shift=0,0 contact=6
+exception 6 rot=0 shift=0,0 contact=6
+exception 15 rot=0 shift=0,0 contact=21
+exception 16 rot=0 shift=0,0 contact=21
+exception 7 rot=0 shift=0,0 contact=56
+exception 8 rot=0 shift=0,0 contact=56
+exception 9 rot=0 shift=0,0 contact=56
+exception 10 rot=0 shift=0,0 contact=56
+exception 11 rot=0 shift=0,0 contact=56
+exception 12 rot=0 shift=0,0 contact=56
+exception 13 rot=0 shift=0,0 contact=56
+exception 14 rot=0 shift=0,0 contact=56
+exception 0 rot=0 shift=0,0 contact=123
+exception 1 rot=0 shift=0,0 contact=123
+exception 2 rot=0 shift=0,0 contact=123
+deferred=56 extra=697 max_shift=28 max_stride=1
+exceptions=17
+PASS cycles=40 mode=0 finite=666741 families=8368 max=196989 steps=5526422528

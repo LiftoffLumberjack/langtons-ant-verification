@@ -1,0 +1,4 @@
+listed=13 pointed=1248
+deferred=30 extra=298 max_shift=35 max_stride=1
+exceptions=0
+PASS cycles=40 mode=0 finite=517109 families=6480 max=216691 steps=4283888896

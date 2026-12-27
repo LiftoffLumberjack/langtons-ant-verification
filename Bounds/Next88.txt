@@ -1,0 +1,22 @@
+t=1500 first=0 second=0 families=0 longest=8944 steps=8944
+t=2000 first=0 second=0 families=0 longest=8944 steps=8944
+t=2500 first=0 second=0 families=0 longest=8944 steps=8944
+t=3000 first=0 second=0 families=0 longest=8944 steps=8944
+t=3500 first=0 second=0 families=0 longest=8944 steps=8944
+t=4000 first=0 second=0 families=0 longest=8944 steps=8944
+t=4500 first=0 second=0 families=0 longest=8944 steps=8944
+t=5000 first=0 second=0 families=0 longest=8944 steps=8944
+t=5500 first=0 second=0 families=0 longest=8944 steps=8944
+t=6000 first=0 second=0 families=0 longest=8944 steps=8944
+t=6500 first=0 second=0 families=0 longest=8944 steps=8944
+t=7000 first=12 second=30147 families=264 longest=136625 steps=247635544
+t=7500 first=13 second=33148 families=286 longest=136625 steps=276067064
+t=8000 first=41 second=94498 families=902 longest=136625 steps=780810680
+t=8500 first=83 second=205026 families=1826 longest=193276 steps=1771355144
+t=9000 first=187 second=509073 families=4114 longest=212299 steps=4680834704
+t=9500 first=297 second=834242 families=6534 longest=264476 steps=7774090584
+t=10000 first=406 second=1174267 families=8932 longest=264476 steps=11076521768
+t=10500 first=507 second=1470988 families=11154 longest=264476 steps=13804335272
+t=11000 first=612 second=1786754 families=13464 longest=264476 steps=16749771896
+t=11500 first=718 second=2104035 families=15796 longest=264476 steps=19707190048
+PASS t=11999 first=825 second=2427005 families=18150 longest=264476 steps=22717383104

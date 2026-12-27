@@ -1,0 +1,15 @@
+corners 18 passages 1876 signatures 736
+length 2 vertices 74 edges 506
+length 3 vertices 58 edges 126
+length 4 vertices 82 edges 154
+length 5 vertices 154 edges 310
+length 6 vertices 310 edges 654
+('131', '283') edges 42 missing (d,r) [(7, 0)]
+('134+1+181', '62+2+69') edges 42 missing (d,r) [(15, 0)]
+('161', '313') edges 2 missing (d,r) [(6, 1), (11, 1), (12, 0)]
+('181', '69') edges 478 missing (d,r) []
+('191', '343') edges 2 missing (d,r) [(5, 0), (10, 0), (11, 1), (16, 1), (17, 0)]
+('203', '211') edges 42 missing (d,r) [(7, 0)]
+('273', '305') edges 2 missing (d,r) [(6, 1), (16, 0)]
+('315', '62+1+69') edges 42 missing (d,r) [(11, 0)]
+('345', '92+1+69') edges 2 missing (d,r) [(10, 1), (15, 1), (16, 0)]

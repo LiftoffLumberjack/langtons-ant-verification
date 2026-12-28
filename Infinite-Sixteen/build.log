@@ -1,0 +1,27 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Rebuilding Core
+Rebuilding Atlas
+Rebuilding Data
+Rebuilding Grid
+Rebuilding Test
+Rebuilding Marks
+Rebuilding Motion
+Rebuilding Sound
+Rebuilding Distinct
+Rebuilding Theorem
+Rebuilding Period
+Rebuilding Refinements
+12 modules rebuilt in a fresh directory.
+Using separately built Certificate.olean, compiled from the same source with Lean 4.19.0 and a successful full native_decide run.
+Building Family
+'Ant.attained' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.rigid_tails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.many_in_box' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.no_period' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.Good.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.all_parameters' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.infinite_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.statement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Audit in a fresh process
+All 15 modules built successfully in stages.

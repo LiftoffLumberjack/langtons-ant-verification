@@ -1,0 +1,79 @@
+def Ant.base : List Pt :=
+[(-3, -2), (-4, -2), (-5, -1), (-3, 1), (-9, -6), (-8, -7), (-7, -8), (-6, -7), (-6, -6), (4, 1), (-4, 8), (2, 9),
+  (-2, 8)]
+def Ant.marks : Int → List Pt :=
+fun z => [(4 * z - 26, 4 * z + 28), (4 * z - 25, 4 * z + 30), (4 * z - 21, 4 * z + 33)] ++ base
+def Ant.original : Nat → List Pt :=
+fun j =>
+  let X := 63 + 64 * ↑j;
+  let Y := 114 + 64 * ↑j;
+  [(X - 1, Y + 2), (X, Y + 4), (X + 4, Y + 7)] ++ base
+def Ant.Family : (Nat → List Pt) → Prop :=
+fun f =>
+  (∀ (i : Nat),
+      (f i).length = 16 ∧ (f i).Nodup ∧ (Covers fun p => decide (p ∈ f i)) ∧ BoundedVisits fun p => decide (p ∈ f i)) ∧
+    ∀ (i j : Nat), i ≠ j → Different (fun p => decide (p ∈ f i)) fun p => decide (p ∈ f j)
+def Ant.Covers : Board → Prop :=
+fun B => ∀ (p : Pt), ∃ t, (run B t).p = p
+def Ant.BoundedVisits : Board → Prop :=
+fun B => ∀ (p : Pt), ∃ n, 1 ≤ n ∧ n ≤ 12 ∧ ∃ t, ∀ (s : Nat), s ≥ t → (run B s).hits p = n
+def Ant.Different : Board → Board → Prop :=
+fun B C => ∀ (a b : Nat), ∃ j, readAt B (a + j) ≠ readAt C (b + j)
+def Ant.readAt : Board → Nat → Bool :=
+fun B t => (run B t).read B
+def Ant.run : Board → Nat → State :=
+fun B x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → State) x with
+      | 0 => fun x => { p := (0, 0), d := Dir.n, hits := fun x => 0 }
+      | k.succ => fun x => step B x.1)
+      f
+def Ant.step : Board → State → State :=
+fun B s =>
+  let d' := turn s.d (s.read B);
+  { p := go s.p d', d := d', hits := fun q => s.hits q + if s.p = q then 1 else 0 }
+def Ant.turn : Dir → Bool → Dir :=
+fun x x_1 =>
+  match x, x_1 with
+  | Dir.n, false => Dir.e
+  | Dir.n, true => Dir.w
+  | Dir.e, false => Dir.s
+  | Dir.e, true => Dir.n
+  | Dir.s, false => Dir.w
+  | Dir.s, true => Dir.e
+  | Dir.w, false => Dir.n
+  | Dir.w, true => Dir.s
+Ant.statement :
+  (∀ (i : Nat),
+      (original i).length = 16 ∧
+        (original i).Nodup ∧ ∀ (p : Pt), ∃ t, (run (fun q => decide (q ∈ original i)) t).p = p) ∧
+    ∀ (i j : Nat),
+      i ≠ j →
+        ∀ (a b : Nat),
+          ∃ k, readAt (fun q => decide (q ∈ original i)) (a + k) ≠ readAt (fun q => decide (q ∈ original j)) (b + k)
+Ant.infinite_family : Family original
+Ant.all_parameters : Family fun i => marks (14 + ↑i)
+Ant.many_in_box (m : Nat) : Family denseFamily ∧ ∀ (i : Nat), i < m → FitsBox (85 + 4 * ↑m) (denseFamily i)
+Ant.rigid_tails (i j a b : Nat) (e : Same (seed (14 + ↑i)) (seed (14 + ↑j)) a b) : i = j ∧ a = b
+Ant.no_period (j a P : Nat) (hp : 0 < P) :
+  ∃ k, readAt (fun q => decide (q ∈ original j)) (a + k) ≠ readAt (fun q => decide (q ∈ original j)) (a + P + k)
+Ant.attained (z : Int) (hz : 14 ≤ z) :
+  (∃ t, ∀ (s : Nat), s ≥ t → (run (seed z) s).hits (-2, 2) = 1) ∧
+    ∃ t, ∀ (s : Nat), s ≥ t → (run (seed z) s).hits (-1, -4) = 12
+'Ant.Valid.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.global_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.sixteen' depends on axioms: [propext, Quot.sound]
+'Ant.Good.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.certificate' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.first' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.witnesses' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.verified' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.infinite_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.statement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.all_parameters' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.rigid_tails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.many_in_box' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.no_period' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.attained' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

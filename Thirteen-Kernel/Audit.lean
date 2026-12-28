@@ -1,0 +1,19 @@
+import Thirteen.Result
+#print axioms LangtonAnt.Schedule.Valid.pose_iff
+#print axioms LangtonAnt.Schedule.Valid.encard_eq_length
+#print axioms LangtonAnt.Schedule.Valid.covers_iff
+#print axioms Thirteen.transfer
+#print axioms Thirteen.card_board
+#print axioms Thirteen.start_eq
+#print axioms Thirteen.valid
+#print axioms Thirteen.pose
+#print axioms Thirteen.covers
+#print axioms Thirteen.count_at
+#print axioms Thirteen.bounds
+#print axioms Thirteen.origin
+#print axioms Thirteen.maximum
+#print axioms Thirteen.minimum_visits
+#print axioms Thirteen.gap
+#print axioms Thirteen.not_periodic_of_covers
+#print axioms Thirteen.not_periodic
+#print axioms Thirteen.thirteen_cover

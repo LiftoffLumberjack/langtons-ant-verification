@@ -1,0 +1,20 @@
+import Thirteen.Original
+#print axioms Ant.strip0
+#print axioms Ant.strip1
+#print axioms Ant.strip2
+#print axioms Ant.strip3
+#print axioms Ant.strip4
+#print axioms Ant.strip5
+#print axioms Ant.strip6
+#print axioms Ant.strip7
+#print axioms Ant.strip8
+#print axioms Ant.start_check
+#print axioms Ant.region_check
+#print axioms Ant.correctness
+#print axioms Ant.thirteen
+#print axioms Ant.every_square
+#print axioms Ant.thirteen_cover
+#print axioms Ant.exact_visits
+#print axioms Ant.sharp_attained
+#print axioms Ant.once_attained
+#print axioms Ant.old_gap_times

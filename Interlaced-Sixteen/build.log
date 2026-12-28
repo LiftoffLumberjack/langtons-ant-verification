@@ -1,0 +1,101 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Building Core
+Building Atlas
+Building Grid
+Building Test
+Linking Lean-generated checker
+Building DataEven
+Building DataOdd
+Building CheckEvenA
+Building CheckEvenB
+
+Separate processes using the same new build of Core, Atlas, Grid, Test and both data files
+Building CheckOddA
+Mon Dec 28 15:11:06 CST 2026
+      133.89 real        92.93 user         1.58 sys
+Passed CheckOddA
+Mon Dec 28 15:13:20 CST 2026
+Building CheckOddB
+Mon Dec 28 15:11:06 CST 2026
+      131.87 real        90.90 user         1.58 sys
+Passed CheckOddB
+Mon Dec 28 15:13:18 CST 2026
+Building Motion
+Mon Dec 28 15:11:06 CST 2026
+Passed Motion
+Mon Dec 28 15:11:08 CST 2026
+Building Marks
+Mon Dec 28 15:11:08 CST 2026
+Passed Marks
+Mon Dec 28 15:11:10 CST 2026
+Building Sound
+Mon Dec 28 15:11:10 CST 2026
+Passed Sound
+Mon Dec 28 15:11:16 CST 2026
+Building Distinct
+Mon Dec 28 15:11:16 CST 2026
+Passed Distinct
+Mon Dec 28 15:11:57 CST 2026
+Building Theorem
+Mon Dec 28 15:11:57 CST 2026
+Passed Theorem
+Mon Dec 28 15:11:58 CST 2026
+Building Period
+Mon Dec 28 15:11:58 CST 2026
+Passed Period
+Mon Dec 28 15:12:01 CST 2026
+Building Refinements
+Mon Dec 28 15:12:01 CST 2026
+Passed Refinements
+Mon Dec 28 15:12:14 CST 2026
+Building Highway
+Mon Dec 28 15:12:14 CST 2026
+'Density.Highway.Certificate.blocks' depends on axioms: [propext, Quot.sound]
+'Density.Highway.check_sound' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.upper_transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.highway_of_certificate' depends on axioms: [propext, Quot.sound]
+'Density.Highway.HighwayFrom.not_cover' depends on axioms: [propext, Quot.sound]
+'Density.Highway.verify_sound' depends on axioms: [propext, Quot.sound]
+Passed Highway
+Mon Dec 28 15:12:21 CST 2026
+Building Escape
+Mon Dec 28 15:12:21 CST 2026
+Passed Escape
+Mon Dec 28 15:12:24 CST 2026
+Building Boundary
+Mon Dec 28 15:12:24 CST 2026
+Passed Boundary
+Mon Dec 28 15:12:37 CST 2026
+Building Mirror
+Mon Dec 28 15:12:37 CST 2026
+Passed Mirror
+Mon Dec 28 15:12:41 CST 2026
+Building Symbol
+Mon Dec 28 15:12:41 CST 2026
+Passed Symbol
+Mon Dec 28 15:12:42 CST 2026
+Building Timing
+Mon Dec 28 15:12:17 CST 2026
+Passed Timing
+Mon Dec 28 15:12:33 CST 2026
+Building Certificate
+Mon Dec 28 15:13:23 CST 2026
+Passed Certificate
+Mon Dec 28 15:13:24 CST 2026
+Building Family
+Mon Dec 28 15:13:24 CST 2026
+Passed Family
+Mon Dec 28 15:13:25 CST 2026
+Building Relative
+Mon Dec 28 15:13:25 CST 2026
+Passed Relative
+Mon Dec 28 15:13:26 CST 2026
+Building Divergence
+Mon Dec 28 15:13:26 CST 2026
+Passed Divergence
+Mon Dec 28 15:13:27 CST 2026
+Building Audit
+See audit.log for output and dependency reports.
+
+Verified existence of all 28 fresh module outputs.

@@ -1,0 +1,133 @@
+Building Audit
+Mon Dec 28 15:13:27 CST 2026
+def Ant.base : List Pt :=
+[(-3, -2), (-4, -2), (-5, -1), (-3, 1), (-9, -6), (-8, -7), (-7, -8), (-6, -7), (-6, -6), (4, 1), (-4, 8), (2, 9),
+  (-2, 8)]
+def Ant.marks : Int → List Pt :=
+fun z => [(z - 26, z + 28), (z - 25, z + 30), (z - 21, z + 33)] ++ base
+def Ant.param : Nat → Int :=
+fun i => 38 + 2 * ↑i
+def Ant.combined : Nat → List Pt :=
+fun i => marks (param i)
+def Ant.published : Nat → List Pt :=
+fun i => marks (56 + 4 * ↑i)
+def Ant.twin : Nat → List Pt :=
+fun i => marks (58 + 4 * ↑i)
+def Ant.seed : Int → Pt → Bool :=
+fun z p => decide (p ∈ marks z)
+def Ant.Family : (Nat → List Pt) → Prop :=
+fun f =>
+  (∀ (i : Nat),
+      (f i).length = 16 ∧ (f i).Nodup ∧ (Covers fun p => decide (p ∈ f i)) ∧ BoundedVisits fun p => decide (p ∈ f i)) ∧
+    ∀ (i j : Nat), i ≠ j → Different (fun p => decide (p ∈ f i)) fun p => decide (p ∈ f j)
+def Ant.Covers : Board → Prop :=
+fun B => ∀ (p : Pt), ∃ t, (run B t).p = p
+def Ant.BoundedVisits : Board → Prop :=
+fun B => ∀ (p : Pt), ∃ n, 1 ≤ n ∧ n ≤ 12 ∧ ∃ t, ∀ (s : Nat), s ≥ t → (run B s).hits p = n
+def Ant.Different : Board → Board → Prop :=
+fun B C => ∀ (a b : Nat), ∃ j, readAt B (a + j) ≠ readAt C (b + j)
+def Ant.readAt : Board → Nat → Bool :=
+fun B t => (run B t).read B
+def Ant.repeatBit : Board → Nat → Bool :=
+fun B t => readAt B t == readAt B (t + 1)
+def Ant.run : Board → Nat → State :=
+fun B x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → State) x with
+      | 0 => fun x => { p := (0, 0), d := Dir.n, hits := fun x => 0 }
+      | k.succ => fun x => step B x.1)
+      f
+def Ant.step : Board → State → State :=
+fun B s =>
+  let d' := turn s.d (s.read B);
+  { p := go s.p d', d := d', hits := fun q => s.hits q + if s.p = q then 1 else 0 }
+def Ant.turn : Dir → Bool → Dir :=
+fun x x_1 =>
+  match x, x_1 with
+  | Dir.n, false => Dir.e
+  | Dir.n, true => Dir.w
+  | Dir.e, false => Dir.s
+  | Dir.e, true => Dir.n
+  | Dir.s, false => Dir.w
+  | Dir.s, true => Dir.e
+  | Dir.w, false => Dir.n
+  | Dir.w, true => Dir.s
+Ant.triple (i : Nat) :
+  combined i = [(12 + 2 * ↑i, 66 + 2 * ↑i), (13 + 2 * ↑i, 68 + 2 * ↑i), (17 + 2 * ↑i, 71 + 2 * ↑i)] ++ base
+Ant.interlace (i : Nat) : published i = combined (9 + 2 * i) ∧ twin i = combined (10 + 2 * i)
+Ant.statement :
+  (∀ (i : Nat),
+      (combined i).length = 16 ∧
+        (combined i).Nodup ∧
+          (∀ (p : Pt), ∃ t, (run (fun q => decide (q ∈ combined i)) t).p = p) ∧
+            ∀ (p : Pt),
+              ∃ n, 1 ≤ n ∧ n ≤ 12 ∧ ∃ t, ∀ (s : Nat), s ≥ t → (run (fun q => decide (q ∈ combined i)) s).hits p = n) ∧
+    ∀ (i j a b : Nat),
+      i ≠ j ∨ a ≠ b →
+        ∀ (N : Nat),
+          ∃ k,
+            k ≥ N ∧
+              readAt (fun q => decide (q ∈ combined i)) (a + k) ≠ readAt (fun q => decide (q ∈ combined j)) (b + k)
+Ant.combined_family : Family combined
+Ant.attained (i : Nat) :
+  (∃ t, ∀ (s : Nat), s ≥ t → (run (seed (param i)) s).hits (-2, 2) = 1) ∧
+    ∃ t, ∀ (s : Nat), s ≥ t → (run (seed (param i)) s).hits (-1, -4) = 12
+Ant.rigid_tails (i j a b : Nat) (e : Same (seed (param i)) (seed (param j)) a b) : i = j ∧ a = b
+Ant.bit_difference (i j a b : Nat) (h : i ≠ j ∨ a ≠ b) (N : Nat) :
+  ∃ k, k ≥ N ∧ repeatBit (seed (param i)) (a + k) ≠ repeatBit (seed (param j)) (b + k)
+Ant.disjoint_tails (i j : Nat) : Different (fun p => decide (p ∈ published i)) fun p => decide (p ∈ twin j)
+Ant.box_count (R i : Nat) : FitsBox (↑R) (combined i) ↔ i < (R - 69) / 2
+Ant.exact_onset (k : Int) : (∀ (j : Int), k ≤ j → Covers (seed (2 * j))) ↔ 19 ≤ k
+Ant.previous_highway : Density.Highway.HighwayFrom (Density.Highway.fromList (marks 36)) 122731
+Ant.between_fails : ¬Covers (seed 39)
+'Ant.Valid.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.global_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.sixteen' depends on axioms: [propext, Quot.sound]
+'Ant.family_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Even.chunkA' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Even.chunkB' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Odd.chunkA' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Odd.chunkB' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Even.initial' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Odd.initial' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.checked' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.statement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.combined_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.twin_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.published_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.disjoint_tails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.late_difference' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.rigid_tails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.attained' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.box_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.no_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.rigid_bits' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.bit_difference' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Fast.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fast.view_run' depends on axioms: [propext, Quot.sound]
+'Ant.previous_highway' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.between_highway' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.between_fails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.previous_fails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.exact_onset' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Ant.first_disagreement (i j : Nat) (lt : i < j) :
+  (∀ (t : Nat), t < firstTime i → readAt (seed (param i)) t = readAt (seed (param j)) t) ∧
+    run (seed (param i)) (firstTime i) = run (seed (param j)) (firstTime i) ∧
+      (run (seed (param i)) (firstTime i)).p = (12 + 2 * ↑i, 66 + 2 * ↑i) ∧
+        (run (seed (param i)) (firstTime i)).d = Dir.n ∧
+          readAt (seed (param i)) (firstTime i) = true ∧ readAt (seed (param j)) (firstTime i) = false
+Ant.original_twin : firstTime 9 = 120868 ∧ firstTime 10 = 126536
+def Ant.clock : Int → Int :=
+fun w => 16 * (w * w) + 994 * w + 15028 + 16 * (w % 4)
+def Ant.firstTime : Nat → Nat :=
+fun i => (clock (param i)).toNat
+'Ant.first_disagreement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.original_twin' does not depend on any axioms
+'Ant.firstTime_strict' depends on axioms: [propext, Quot.sound]
+'Ant.timingEven' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.timingOdd' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+Passed Audit
+Mon Dec 28 15:13:31 CST 2026

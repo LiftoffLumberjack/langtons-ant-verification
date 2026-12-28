@@ -1,0 +1,6 @@
+Early counterexample. Board 0 starts at 89,862, 89,906 and 94,942 give the incorrect candidate 312.
+Direct Python simulation. Turns 3,000,000 through 3,199,999.
+Board 9 gave 4 readings. First three selected starts 3,007,162, 3,007,206, 3,007,486. Span 324 gives board 9.
+Board 10 gave 3 readings. First three selected starts 3,034,910, 3,034,954, 3,035,158. Span 248 gives board 10.
+All 5,700 complete readings identified the correct board across 100 boards.
+Recorded 34,213 word starts in the observation windows.

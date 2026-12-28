@@ -1,0 +1,51 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Building Core
+Building Atlas
+Building Grid
+Building Test
+Linking Lean-generated checker
+Building DataEven
+Building DataOdd
+Building CheckEvenA
+Building CheckEvenB
+Building CheckOddA
+Building CheckOddB
+All four table checks passed. Building the rest without the plugin.
+Building Motion
+Building Marks
+Building Sound
+Building Distinct
+Building Theorem
+Building Period
+Building Refinements
+Building Highway
+'Density.Highway.Certificate.blocks' depends on axioms: [propext, Quot.sound]
+'Density.Highway.check_sound' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.upper_transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.highway_of_certificate' depends on axioms: [propext, Quot.sound]
+'Density.Highway.HighwayFrom.not_cover' depends on axioms: [propext, Quot.sound]
+'Density.Highway.verify_sound' depends on axioms: [propext, Quot.sound]
+Building Escape
+Building Boundary
+Building Mirror
+Building Symbol
+Building Certificate
+Building Family
+Building Relative
+Building Audit
+See audit.log for Audit.
+All 26 modules passed.
+Building WordCheck
+Linking Lean-generated word checker
+Building WordEven
+Building WordOdd
+Building WordSound
+Building WordTimes
+Building WordRigid
+Building WordResult
+Building WordSpectrum
+Building WordDecode
+Building WordAudit
+See audit.log for WordAudit.
+All 36 modules passed.

@@ -1,0 +1,45 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Building Core
+Core.olean matches the first build byte for byte.
+Building Atlas
+Atlas.olean matches the first build byte for byte.
+Building Grid
+Grid.olean matches the first build byte for byte.
+Building DataEven
+DataEven.olean matches the first build byte for byte.
+Building DataOdd
+DataOdd.olean matches the first build byte for byte.
+Building Test
+Test.olean matches the first build byte for byte.
+Building Motion
+Motion.olean matches the first build byte for byte.
+Building Marks
+Marks.olean matches the first build byte for byte.
+Building Sound
+Sound.olean matches the first build byte for byte.
+Building Distinct
+Distinct.olean matches the first build byte for byte.
+Building Theorem
+Theorem.olean matches the first build byte for byte.
+Building Period
+Period.olean matches the first build byte for byte.
+Building Refinements
+Refinements.olean matches the first build byte for byte.
+Building Highway
+'Density.Highway.Certificate.blocks' depends on axioms: [propext, Quot.sound]
+'Density.Highway.check_sound' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.upper_transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.highway_of_certificate' depends on axioms: [propext, Quot.sound]
+'Density.Highway.HighwayFrom.not_cover' depends on axioms: [propext, Quot.sound]
+'Density.Highway.verify_sound' depends on axioms: [propext, Quot.sound]
+Highway.olean matches the first build byte for byte.
+Building Escape
+Escape.olean matches the first build byte for byte.
+Building Boundary
+Boundary.olean matches the first build byte for byte.
+Building Mirror
+Mirror.olean matches the first build byte for byte.
+Building Symbol
+Symbol.olean matches the first build byte for byte.
+18 supporting modules rebuilt.

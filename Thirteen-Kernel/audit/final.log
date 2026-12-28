@@ -1,0 +1,54 @@
+Built strip 0
+Built strip 1
+Built strip 2
+Built strip 3
+Built strip 4
+Built strip 5
+Built strip 6
+Built strip 7
+Built strip 8
+Sun Dec 27 20:56:12 CST 2026
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+PASS Thirteen.Checked
+PASS Thirteen.Original
+PASS Thirteen.Result
+'Ant.strip0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.strip8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.start_check' does not depend on any axioms
+'Ant.region_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.thirteen' does not depend on any axioms
+'Ant.every_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.thirteen_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.exact_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.sharp_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.once_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.old_gap_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 19 axiom reports
+'LangtonAnt.Schedule.Valid.pose_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangtonAnt.Schedule.Valid.encard_eq_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LangtonAnt.Schedule.Valid.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.card_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.start_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.pose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.count_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.minimum_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.not_periodic_of_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.not_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thirteen.thirteen_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 18 axiom reports
+Sun Dec 27 20:56:41 CST 2026

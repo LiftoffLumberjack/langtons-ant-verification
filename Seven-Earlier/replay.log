@@ -1,0 +1,115 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Building Seven
+Passed Case18
+Passed Case17
+Passed Case16
+Passed Case15
+Passed Case14
+Passed Case13
+Passed Case4
+Passed Schedules
+Passed Rigidity
+Passed Bridge
+def Earlier.base : List Earlier.Pt :=
+[(-3, -2), (-4, -2), (-5, -1), (-3, 1), (-9, -6), (-8, -7), (-7, -8), (-6, -7), (-6, -6), (4, 1), (-4, 8), (2, 9),
+  (-2, 8)]
+def Earlier.marks : Int → List Earlier.Pt :=
+fun n => [(12 + 2 * n, 66 + 2 * n), (13 + 2 * n, 68 + 2 * n), (17 + 2 * n, 71 + 2 * n)] ++ Earlier.base
+def Earlier.seed : Int → Earlier.Pt → Bool :=
+fun n p => decide (p ∈ Earlier.marks n)
+def Earlier.Covers : Int → Prop :=
+fun n =>
+  (Earlier.marks n).length = 16 ∧
+    (Earlier.marks n).Nodup ∧
+      (∀ (p : Earlier.Pt),
+          (∃ t, (Earlier.run (Earlier.seed n) t).p = p) ∧
+            ∃ k, 1 ≤ k ∧ k ≤ 12 ∧ ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits p = k) ∧
+        (∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits (-2, 2) = 1) ∧
+          ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits (-1, -4) = 12
+def Earlier.indices : List Int :=
+[-18, -17, -16, -15, -14, -13, -4]
+def Earlier.fitsBox : Int → Int → Prop :=
+fun n R => ∀ (p : Earlier.Pt), p ∈ Earlier.marks n → -R ≤ p.fst ∧ p.fst ≤ R ∧ -R ≤ p.snd ∧ p.snd ≤ R
+Earlier.all_seven (n : Int) (h : n ∈ Earlier.indices) : Earlier.Covers n
+Earlier.exact_radius {n : Int} (h : n ∈ Earlier.indices) (R : Int) : Earlier.fitsBox n R ↔ 71 + 2 * n ≤ R
+'Earlier.Valid.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.exhaustive' depends on axioms: [propext, Quot.sound]
+'Earlier.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Case18.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case17.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case16.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case15.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case14.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case13.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case4.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.all_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Earlier.Mark.letters : List Bool :=
+[false, true, false, true, false, false, true, true]
+def Earlier.Mark.matchesAt : Earlier.Board → Nat → List Bool → Bool :=
+fun B t x =>
+  List.brecOn (motive := fun x => Nat → Bool) x
+    (fun x f t =>
+      (match (motive := (x : List Bool) → List.below (motive := fun x => Nat → Bool) x → Bool) x with
+        | [] => fun x => true
+        | b :: bs => fun x => decide ((Earlier.run B t).read B = b) && x.1 (t + 1))
+        f)
+    t
+def Earlier.Mark.coeffs : Int → List (Int × Int) :=
+fun o =>
+  if o = -18 then [(728, -730), (856, -540), (920, -379), (984, -394), (984, -178), (984, -134)]
+  else
+    if o = -17 then [(728, -722), (728, -614), (728, -570), (856, -596), (920, -435), (984, -450)]
+    else
+      if o = -16 then [(728, -778), (856, -588), (920, -427), (984, -442), (984, -258), (984, -214)]
+      else
+        if o = -15 then [(728, -770), (728, -694), (728, -650), (856, -644), (920, -483), (984, -498)]
+        else
+          if o = -14 then [(728, -826), (856, -636), (920, -475), (984, -490), (984, -338), (984, -294)]
+          else
+            if o = -13 then [(728, -818), (728, -774), (728, -730), (856, -692), (920, -531), (984, -546)]
+            else if o = -4 then [(808, -200), (872, -39), (936, -86), (1192, 602)] else []
+def Earlier.Mark.Schedule : Int → Prop :=
+fun o =>
+  (∃ N,
+      ∀ (t : Nat),
+        t ≥ N →
+          Earlier.Mark.matchesAt (Earlier.seed o) t Earlier.Mark.letters = true →
+            ∃ k, 0 ≤ k ∧ ↑t ∈ Earlier.Mark.times o k) ∧
+    ∀ (k : Int),
+      40 ≤ k →
+        ∀ (s : Int),
+          s ∈ Earlier.Mark.times o k →
+            ∃ t, ↑t = s ∧ Earlier.Mark.matchesAt (Earlier.seed o) t Earlier.Mark.letters = true
+def Earlier.Mark.agrees : Int → Int → Nat → Nat → Prop :=
+fun i j a b => ∀ (t : Nat), Earlier.Mark.flag i (a + t) = Earlier.Mark.flag j (b + t)
+def Earlier.Mark.upper : Int → List Earlier.Mark.Row → Prop :=
+fun j rows =>
+  ∃ N, ∀ (t : Nat), t ≥ N → Earlier.Mark.flag j t = true → ∃ k, 0 ≤ k ∧ ↑t ∈ List.map (Earlier.Mark.value k) rows
+def Earlier.Mark.published : Bool → Int → List Earlier.Mark.Row :=
+fun o z =>
+  if o = true then
+    [(728, -626 - 48 * z), (984, -354 - 48 * z), (984, -122 - 80 * z), (984, -78 - 80 * z), (856, -492 - 48 * z),
+      (920, -331 - 48 * z)]
+  else
+    [(728, -682 - 48 * z), (984, -346 - 48 * z), (728, -558 - 80 * z), (728, -514 - 80 * z), (856, -548 - 48 * z),
+      (920, -387 - 48 * z)]
+Earlier.Mark.all_schedules (o : Int) (h : o ∈ Earlier.indices) : Earlier.Mark.Schedule o
+Earlier.Mark.rigid (i j : Int) (hi : i ∈ Earlier.indices) (hj : j ∈ Earlier.indices) (a b : Nat)
+  (e : Earlier.Mark.agrees i j a b) : i = j ∧ a = b
+Earlier.Mark.different {i j z : Int} {o : Bool} (hi : i ∈ Earlier.indices) (hz : 10 ≤ z)
+  (up : Earlier.Mark.upper j (Earlier.Mark.published o z)) (a b : Nat) : ¬Earlier.Mark.agrees i j a b
+'Earlier.Mark.establish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Mark.all_schedules' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Mark.rigid' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Mark.different' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Ant.Mark.family_schedule (i : Nat) :
+  ∃ z o, 10 ≤ z ∧ (Ant.param i = 4 * z + if o = true then -2 else 0) ∧ Ant.Mark.Scheduled (Ant.seed (Ant.param i)) o z
+def Earlier.Mark.domain : Int → Prop :=
+fun i => i ∈ Earlier.indices ∨ 0 ≤ i
+Earlier.Mark.apart (i : Int) (hi : i ∈ Earlier.indices) (j a b : Nat) : ¬Earlier.Mark.agrees i (↑j) a b
+Earlier.Mark.combined (i j : Int) (hi : Earlier.Mark.domain i) (hj : Earlier.Mark.domain j) (a b : Nat)
+  (h : Earlier.Mark.agrees i j a b) : i = j ∧ a = b
+'Earlier.Mark.combined' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Passed Join
+Replay passed

@@ -1,0 +1,3 @@
+L H C predicted_time x y heading dx dy actual_onset
+40 37 1763761 2591910 493 -517 0 2 -2 2583332
+44 35 1849889 2685354 4247 -4525 0 2 -2 2468412

@@ -1,0 +1,6 @@
+n=-13 cut=1300000 markers=[4542, 4586, 4630, 13628, 18269]
+n=-4 cut=1300000 markers=[1666, 10760, 15401, 19834, 38442]
+n=0 cut=1300000 markers=[4254, 13348, 17989, 22358, 22402]
+n=2 cut=1300000 markers=[4206, 13300, 17941, 22278, 22322]
+12 simulated boards, 70 ten-marker recordings, all 28 signatures, 36 boundary tests.
+PASS. Both Lean decoders returned every expected answer on 106 recordings.

@@ -1,0 +1,150 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Ant-Integer-Diagonal.zip: OK
+Using matching prebuilt Integer-Diagonal modules. All new modules start clean.
+Building DecoderCore
+Building ScheduleLink
+Building Scanner
+Building Observation
+'Earlier.Readout.ten_correct' depends on axioms: [propext, Quot.sound]
+Building Recording
+'Earlier.Readout.tape_correct' depends on axioms: [propext, Quot.sound]
+'Earlier.Readout.recording_correct' depends on axioms: [propext, Quot.sound]
+Building FiveTape
+'Earlier.Readout.five_times' depends on axioms: [propext, Quot.sound]
+'Earlier.Readout.five_tape' depends on axioms: [propext, Quot.sound]
+'Earlier.Readout.five_recording' depends on axioms: [propext, Quot.sound]
+Building Four
+Building Six
+Building Shapes
+Building Negative
+Building Nonnegative
+Building Ten
+'Earlier.Readout.ten' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.finite_record' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.exceptional' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Whole
+'Earlier.Readout.all_covers' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Limit
+'Earlier.Readout.no_three' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building NoUniform
+'Earlier.Readout.no_uniform_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Readout.no_uniform_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building Clock
+Building Phase
+Building Witness
+Building Keys
+Building InverseEven
+Building InverseOdd
+Building InverseEarliereven
+Building InverseEarlierodd
+Building InverseIsolated
+Building Optimal
+'Earlier.Readout.inverse' depends on axioms: [propext, Quot.sound]
+'Earlier.Readout.optimal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.clock' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.from_coverage' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building ReadTape
+def Earlier.marks : Int → List Earlier.Pt :=
+fun n => [(12 + 2 * n, 66 + 2 * n), (13 + 2 * n, 68 + 2 * n), (17 + 2 * n, 71 + 2 * n)] ++ Earlier.base
+def Earlier.Mark.letters : List Bool :=
+[false, true, false, true, false, false, true, true]
+def Earlier.Mark.flag : Int → Nat → Bool :=
+fun i t => Earlier.Mark.matchesAt (Earlier.seed i) t Earlier.Mark.letters
+def Earlier.Mark.domain : Int → Prop :=
+fun i => i ∈ Earlier.indices ∨ 0 ≤ i
+def Earlier.indices : List Int :=
+[-18, -17, -16, -15, -14, -13, -4]
+def Earlier.Readout.FirstFive : Int → Nat → (Nat → Nat) → Prop :=
+fun n cut s =>
+  cut ≤ s 0 ∧
+    (∀ (t : Nat), cut ≤ t → t < s 0 → Earlier.Mark.flag n t = false) ∧
+      (∀ (i : Nat), i ≤ 4 → Earlier.Mark.flag n (s i) = true) ∧
+        ∀ (i : Nat), i < 4 → s i < s (i + 1) ∧ ∀ (t : Nat), s i < t → t < s (i + 1) → Earlier.Mark.flag n t = false
+def Earlier.Readout.Captured : Int → Nat → Array Bool → Prop :=
+fun n cut a =>
+  ∀ (i : Nat), i < a.size → a[i]?.getD false = (Earlier.run (Earlier.seed n) (cut + i)).read (Earlier.seed n)
+def Earlier.Readout.record : Int → Nat → Nat → List Bool :=
+fun n cut len => List.ofFn fun i => (Earlier.run (Earlier.seed n) (cut + ↑i)).read (Earlier.seed n)
+def Earlier.Readout.readClock : List Bool → Option (Int × Int) :=
+fun tape => Earlier.Readout.locate Earlier.Readout.decode4 tape
+def Earlier.Readout.locate : (Int → Int → Int → Int → Option (Int × Int)) → List Bool → Option (Int × Int) :=
+fun D tape =>
+  let a := tape.toArray;
+  let r := Earlier.Readout.offsets a;
+  if r 4 + 8 ≤ a.size then
+    match D (↑(r 1) - ↑(r 0)) (↑(r 2) - ↑(r 1)) (↑(r 3) - ↑(r 2)) (↑(r 4) - ↑(r 3)) with
+    | some (n, time) => some (n, time - ↑(r 0))
+    | none => none
+  else none
+def Earlier.Readout.signature : Int → Int → Int → Int → Nat :=
+fun a b c d => (a % 32).toNat * 32768 + (b % 32).toNat * 1024 + (c % 32).toNat * 32 + (d % 32).toNat
+def Earlier.Readout.decode4 : Int → Int → Int → Int → Option (Int × Int) :=
+fun a b c d => Earlier.Readout.recover (Earlier.Readout.signature a b c d) a b c d
+def Earlier.Readout.threeGaps : (Nat → Nat) → Int × Int × Int :=
+fun s => (↑(s 1) - ↑(s 0), ↑(s 2) - ↑(s 1), ↑(s 3) - ↑(s 2))
+Earlier.Readout.ten (n : Int) (h : Earlier.Mark.domain n) :
+  ∃ N,
+    ∀ (cut : Nat),
+      cut ≥ N →
+        (∃ s, Earlier.Readout.FirstTen n cut s) ∧
+          ∀ (s : Nat → Nat),
+            Earlier.Readout.FirstTen n cut s →
+              ∀ (tape : List Bool),
+                Earlier.Readout.Captured n cut tape.toArray →
+                  s 9 + 8 ≤ cut + tape.length → Earlier.Readout.identifyTurns tape = some n
+Earlier.Readout.exceptional :
+  ∃ N,
+    ∀ (cut : Nat),
+      cut ≥ N →
+        ∃ L, ∀ (len : Nat), len ≥ L → Earlier.Readout.identifyTurns (Earlier.Readout.record (-4) cut len) = some (-4)
+Earlier.Readout.optimal :
+  (∀ (n : Int),
+      Earlier.Mark.domain n →
+        ∃ N,
+          ∀ (cut : Nat),
+            cut ≥ N →
+              (∃ s, Earlier.Readout.FirstFive n cut s) ∧
+                ∀ (s : Nat → Nat),
+                  Earlier.Readout.FirstFive n cut s →
+                    Earlier.Readout.decode4 (↑(s 1) - ↑(s 0)) (↑(s 2) - ↑(s 1)) (↑(s 3) - ↑(s 2)) (↑(s 4) - ↑(s 3)) =
+                      some (n, ↑(s 0))) ∧
+    ¬∃ D,
+        ∀ (n : Int),
+          Earlier.Mark.domain n →
+            ∃ N,
+              ∀ (cut : Nat),
+                cut ≥ N → ∀ (s : Nat → Nat), Earlier.Readout.FirstTen n cut s → D (Earlier.Readout.threeGaps s) = some n
+Earlier.Readout.clock (n : Int) (h : Earlier.Mark.domain n) :
+  ∃ N,
+    ∀ (cut : Nat),
+      cut ≥ N →
+        (∃ s, Earlier.Readout.FirstFive n cut s) ∧
+          ∀ (s : Nat → Nat),
+            Earlier.Readout.FirstFive n cut s →
+              ∀ (tape : List Bool),
+                Earlier.Readout.Captured n cut tape.toArray →
+                  s 4 + 8 ≤ cut + tape.length → Earlier.Readout.readClock tape = some (n, ↑cut)
+Earlier.Readout.from_coverage (n : Int) (h : ∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.seed n) t).p = p) :
+  ∃ N,
+    ∀ (cut : Nat),
+      cut ≥ N →
+        ∃ L, ∀ (len : Nat), len ≥ L → Earlier.Readout.readClock (Earlier.Readout.record n cut len) = some (n, ↑cut)
+Earlier.Readout.collision (N : Nat) :
+  ∃ s r,
+    N ≤ s 0 ∧
+      N ≤ r 0 ∧
+        Earlier.Readout.FirstTen 0 (s 0) s ∧
+          Earlier.Readout.FirstTen 2 (r 0) r ∧ Earlier.Readout.threeGaps s = Earlier.Readout.threeGaps r
+Earlier.Readout.no_uniform_length (n : Int) (d : List Bool → Option (Int × Int)) (L N : Nat) :
+  ∃ c, c ≥ N ∧ d (Earlier.Readout.record n c L) ≠ some (n, ↑c)
+Earlier.Readout.no_uniform_index (d : List Bool → Option Int) (L : Nat) :
+  ∃ n, 0 ≤ n ∧ ∀ (c : Nat), d (Earlier.Readout.record n c L) ≠ some n
+'Earlier.Readout.ten' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.inverse' depends on axioms: [propext, Quot.sound]
+'Earlier.Readout.optimal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.clock' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.from_coverage' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.collision' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Readout.no_uniform_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Readout.no_uniform_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: ten starts, five starts, exact cut and three-gap obstruction

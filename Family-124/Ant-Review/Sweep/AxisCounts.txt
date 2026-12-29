@@ -1,0 +1,6 @@
+Axis progressions 78 finite gaps 38
+Common period 960 proved residues 3800 out of 3840
+Ray (1, 0) covered 920 of 960
+Ray (-1, 0) covered 960 of 960
+Ray (0, 1) covered 960 of 960
+Ray (0, -1) covered 960 of 960

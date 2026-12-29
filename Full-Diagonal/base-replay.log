@@ -1,0 +1,780 @@
+Ant-Integer-Diagonal.zip: OK
+AllDiagonal.lean: OK
+Ant13.lean: OK
+AuditDiagonal.lean: OK
+AuditFootprint.lean: OK
+AuditPatterns.lean: OK
+AuditPeriod.lean: OK
+AuditTimes.lean: OK
+Check.lean: OK
+Colors.lean: OK
+Conclusion.lean: OK
+Contact.lean: OK
+Diagonal.lean: OK
+ExitRun.lean: OK
+Finite167.lean: OK
+Finite72.lean: OK
+FiniteKernel.lean: OK
+FiniteTools.lean: OK
+FirstHighway.lean: OK
+Fold.lean: OK
+Footprint.lean: OK
+HWExit.lean: OK
+LICENSE: OK
+Local.lean: OK
+Lookup.lean: OK
+LookupCore.lean: OK
+Path154.lean: OK
+Path180.lean: OK
+Path240.lean: OK
+Patterns.lean: OK
+Periodic.lean: OK
+Positive.lean: OK
+README.md: OK
+Route.lean: OK
+Rows.lean: OK
+Segment.lean: OK
+SoundRoute.lean: OK
+TailTimes.lean: OK
+TailWindow.lean: OK
+TimeData.lean: OK
+Times.lean: OK
+Timing.lean: OK
+TimingCheck.lean: OK
+TimingData.lean: OK
+TimingProof.lean: OK
+TurnPeriod.lean: OK
+crosscheck.log: OK
+dependencies/Eight-Turn/Atlas.lean: OK
+dependencies/Eight-Turn/Audit.lean: OK
+dependencies/Eight-Turn/Boundary.lean: OK
+dependencies/Eight-Turn/Certificate.lean: OK
+dependencies/Eight-Turn/CheckEvenA.lean: OK
+dependencies/Eight-Turn/CheckEvenB.lean: OK
+dependencies/Eight-Turn/CheckOddA.lean: OK
+dependencies/Eight-Turn/CheckOddB.lean: OK
+dependencies/Eight-Turn/Core.lean: OK
+dependencies/Eight-Turn/DataEven.lean: OK
+dependencies/Eight-Turn/DataOdd.lean: OK
+dependencies/Eight-Turn/Distinct.lean: OK
+dependencies/Eight-Turn/Escape.lean: OK
+dependencies/Eight-Turn/Family.lean: OK
+dependencies/Eight-Turn/Grid.lean: OK
+dependencies/Eight-Turn/Highway.lean: OK
+dependencies/Eight-Turn/LICENSE: OK
+dependencies/Eight-Turn/Marks.lean: OK
+dependencies/Eight-Turn/Measurements.md: OK
+dependencies/Eight-Turn/Mirror.lean: OK
+dependencies/Eight-Turn/Motion.lean: OK
+dependencies/Eight-Turn/Period.lean: OK
+dependencies/Eight-Turn/Proof.md: OK
+dependencies/Eight-Turn/README.md: OK
+dependencies/Eight-Turn/Refinements.lean: OK
+dependencies/Eight-Turn/Relative.lean: OK
+dependencies/Eight-Turn/SHA256SUMS: OK
+dependencies/Eight-Turn/Sound.lean: OK
+dependencies/Eight-Turn/Statements.md: OK
+dependencies/Eight-Turn/Symbol.lean: OK
+dependencies/Eight-Turn/Test.lean: OK
+dependencies/Eight-Turn/Theorem.lean: OK
+dependencies/Eight-Turn/Word.md: OK
+dependencies/Eight-Turn/WordAudit.lean: OK
+dependencies/Eight-Turn/WordCheck.lean: OK
+dependencies/Eight-Turn/WordDecode.lean: OK
+dependencies/Eight-Turn/WordEven.lean: OK
+dependencies/Eight-Turn/WordOdd.lean: OK
+dependencies/Eight-Turn/WordResult.lean: OK
+dependencies/Eight-Turn/WordRigid.lean: OK
+dependencies/Eight-Turn/WordSound.lean: OK
+dependencies/Eight-Turn/WordSpectrum.lean: OK
+dependencies/Eight-Turn/WordTimes.lean: OK
+dependencies/Eight-Turn/audit.log: OK
+dependencies/Eight-Turn/build.log: OK
+dependencies/Eight-Turn/crosscheck.log: OK
+dependencies/Eight-Turn/demo.log: OK
+dependencies/Eight-Turn/lean-toolchain: OK
+dependencies/Eight-Turn/recheck.log: OK
+dependencies/Eight-Turn/replay-fast.sh: OK
+dependencies/Eight-Turn/replay.sh: OK
+dependencies/Eight-Turn/runs.csv: OK
+dependencies/Eight-Turn/tools/audit.cpp: OK
+dependencies/Eight-Turn/tools/check-data.sh: OK
+dependencies/Eight-Turn/tools/check-word.sh: OK
+dependencies/Eight-Turn/tools/decode.py: OK
+dependencies/Eight-Turn/tools/guess.cpp: OK
+dependencies/Eight-Turn/tools/lag32.cpp: OK
+dependencies/Eight-Turn/tools/lag32.sh: OK
+dependencies/Eight-Turn/tools/make_data.py: OK
+dependencies/Eight-Turn/tools/seed: OK
+dependencies/Eight-Turn/tools/word-replay.sh: OK
+dependencies/Eight-Turn/tools/word-sample.cpp: OK
+dependencies/Eight-Turn/tools/word-sample.sh: OK
+dependencies/Eight-Turn/tools/word.cpp: OK
+dependencies/Eight-Turn/word.log: OK
+dependencies/Eight-Turn/words.csv: OK
+dependencies/Seven-Earlier/Bridge.lean: OK
+dependencies/Seven-Earlier/Case13.lean: OK
+dependencies/Seven-Earlier/Case14.lean: OK
+dependencies/Seven-Earlier/Case15.lean: OK
+dependencies/Seven-Earlier/Case16.lean: OK
+dependencies/Seven-Earlier/Case17.lean: OK
+dependencies/Seven-Earlier/Case18.lean: OK
+dependencies/Seven-Earlier/Case4.lean: OK
+dependencies/Seven-Earlier/Connection.lean: OK
+dependencies/Seven-Earlier/Flags.lean: OK
+dependencies/Seven-Earlier/Join.lean: OK
+dependencies/Seven-Earlier/LICENSE: OK
+dependencies/Seven-Earlier/README.md: OK
+dependencies/Seven-Earlier/Results.lean: OK
+dependencies/Seven-Earlier/Rigidity.lean: OK
+dependencies/Seven-Earlier/SHA256SUMS: OK
+dependencies/Seven-Earlier/Schedules.lean: OK
+dependencies/Seven-Earlier/Seven.lean: OK
+dependencies/Seven-Earlier/SevenAudit.lean: OK
+dependencies/Seven-Earlier/Statements.md: OK
+dependencies/Seven-Earlier/certificates.py: OK
+dependencies/Seven-Earlier/joint-replay.sh: OK
+dependencies/Seven-Earlier/k.cpp: OK
+dependencies/Seven-Earlier/lean-toolchain: OK
+dependencies/Seven-Earlier/markers.log: OK
+dependencies/Seven-Earlier/markers.py: OK
+dependencies/Seven-Earlier/regenerate.log: OK
+dependencies/Seven-Earlier/regenerate.sh: OK
+dependencies/Seven-Earlier/replay.log: OK
+dependencies/Seven-Earlier/replay.sh: OK
+dependencies/Seven-Earlier/scan.cpp: OK
+dependencies/Seven-Earlier/scan.log: OK
+dependencies/Seven-Earlier/seed: OK
+dependencies/Seven-Earlier/tab.py: OK
+extensions.log: OK
+lean-toolchain: OK
+onsets.csv: OK
+regenerate.log: OK
+regenerate.sh: OK
+replay.log: OK
+replay.sh: OK
+tools/choose.cpp: OK
+tools/crosscheck.cpp: OK
+tools/generate.cpp: OK
+tools/generate.py: OK
+tools/generate_finite.py: OK
+tools/mkdata.py: OK
+tools/seed: OK
+tools/witness.cpp: OK
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Building both pinned dependencies from scratch.
+Atlas.lean: OK
+Audit.lean: OK
+Boundary.lean: OK
+Certificate.lean: OK
+CheckEvenA.lean: OK
+CheckEvenB.lean: OK
+CheckOddA.lean: OK
+CheckOddB.lean: OK
+Core.lean: OK
+DataEven.lean: OK
+DataOdd.lean: OK
+Distinct.lean: OK
+Escape.lean: OK
+Family.lean: OK
+Grid.lean: OK
+Highway.lean: OK
+LICENSE: OK
+Marks.lean: OK
+Measurements.md: OK
+Mirror.lean: OK
+Motion.lean: OK
+Period.lean: OK
+Proof.md: OK
+README.md: OK
+Refinements.lean: OK
+Relative.lean: OK
+Sound.lean: OK
+Statements.md: OK
+Symbol.lean: OK
+Test.lean: OK
+Theorem.lean: OK
+Word.md: OK
+WordAudit.lean: OK
+WordCheck.lean: OK
+WordDecode.lean: OK
+WordEven.lean: OK
+WordOdd.lean: OK
+WordResult.lean: OK
+WordRigid.lean: OK
+WordSound.lean: OK
+WordSpectrum.lean: OK
+WordTimes.lean: OK
+audit.log: OK
+build.log: OK
+crosscheck.log: OK
+demo.log: OK
+lean-toolchain: OK
+recheck.log: OK
+replay-fast.sh: OK
+replay.sh: OK
+runs.csv: OK
+tools/audit.cpp: OK
+tools/check-data.sh: OK
+tools/check-word.sh: OK
+tools/decode.py: OK
+tools/guess.cpp: OK
+tools/lag32.cpp: OK
+tools/lag32.sh: OK
+tools/make_data.py: OK
+tools/seed: OK
+tools/word-replay.sh: OK
+tools/word-sample.cpp: OK
+tools/word-sample.sh: OK
+tools/word.cpp: OK
+word.log: OK
+words.csv: OK
+Bridge.lean: OK
+Case13.lean: OK
+Case14.lean: OK
+Case15.lean: OK
+Case16.lean: OK
+Case17.lean: OK
+Case18.lean: OK
+Case4.lean: OK
+Connection.lean: OK
+Flags.lean: OK
+Join.lean: OK
+LICENSE: OK
+README.md: OK
+Results.lean: OK
+Rigidity.lean: OK
+Schedules.lean: OK
+Seven.lean: OK
+SevenAudit.lean: OK
+Statements.md: OK
+certificates.py: OK
+joint-replay.sh: OK
+k.cpp: OK
+lean-toolchain: OK
+markers.log: OK
+markers.py: OK
+regenerate.log: OK
+regenerate.sh: OK
+replay.log: OK
+replay.sh: OK
+scan.cpp: OK
+scan.log: OK
+seed: OK
+tab.py: OK
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Building Core
+Building Atlas
+Building Grid
+Building Test
+Linking Lean-generated checker
+Building DataEven
+Building DataOdd
+Building CheckEvenA
+Building CheckEvenB
+Building CheckOddA
+Building CheckOddB
+All four table checks passed. Building the rest without the plugin.
+Building Motion
+Building Marks
+Building Sound
+Building Distinct
+Building Theorem
+Building Period
+Building Refinements
+Building Highway
+'Density.Highway.Certificate.blocks' depends on axioms: [propext, Quot.sound]
+'Density.Highway.check_sound' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.upper_transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.highway_of_certificate' depends on axioms: [propext, Quot.sound]
+'Density.Highway.HighwayFrom.not_cover' depends on axioms: [propext, Quot.sound]
+'Density.Highway.verify_sound' depends on axioms: [propext, Quot.sound]
+Building Escape
+Building Boundary
+Building Mirror
+Building Symbol
+Building Certificate
+Building Family
+Building Relative
+Building Audit
+def Ant.base : List Pt :=
+[(-3, -2), (-4, -2), (-5, -1), (-3, 1), (-9, -6), (-8, -7), (-7, -8), (-6, -7), (-6, -6), (4, 1), (-4, 8), (2, 9),
+  (-2, 8)]
+def Ant.marks : Int → List Pt :=
+fun z => [(z - 26, z + 28), (z - 25, z + 30), (z - 21, z + 33)] ++ base
+def Ant.param : Nat → Int :=
+fun i => 38 + 2 * ↑i
+def Ant.combined : Nat → List Pt :=
+fun i => marks (param i)
+def Ant.published : Nat → List Pt :=
+fun i => marks (56 + 4 * ↑i)
+def Ant.twin : Nat → List Pt :=
+fun i => marks (58 + 4 * ↑i)
+def Ant.seed : Int → Pt → Bool :=
+fun z p => decide (p ∈ marks z)
+def Ant.Family : (Nat → List Pt) → Prop :=
+fun f =>
+  (∀ (i : Nat),
+      (f i).length = 16 ∧ (f i).Nodup ∧ (Covers fun p => decide (p ∈ f i)) ∧ BoundedVisits fun p => decide (p ∈ f i)) ∧
+    ∀ (i j : Nat), i ≠ j → Different (fun p => decide (p ∈ f i)) fun p => decide (p ∈ f j)
+def Ant.Covers : Board → Prop :=
+fun B => ∀ (p : Pt), ∃ t, (run B t).p = p
+def Ant.BoundedVisits : Board → Prop :=
+fun B => ∀ (p : Pt), ∃ n, 1 ≤ n ∧ n ≤ 12 ∧ ∃ t, ∀ (s : Nat), s ≥ t → (run B s).hits p = n
+def Ant.Different : Board → Board → Prop :=
+fun B C => ∀ (a b : Nat), ∃ j, readAt B (a + j) ≠ readAt C (b + j)
+def Ant.readAt : Board → Nat → Bool :=
+fun B t => (run B t).read B
+def Ant.repeatBit : Board → Nat → Bool :=
+fun B t => readAt B t == readAt B (t + 1)
+def Ant.run : Board → Nat → State :=
+fun B x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → State) x with
+      | 0 => fun x => { p := (0, 0), d := Dir.n, hits := fun x => 0 }
+      | k.succ => fun x => step B x.1)
+      f
+def Ant.step : Board → State → State :=
+fun B s =>
+  let d' := turn s.d (s.read B);
+  { p := go s.p d', d := d', hits := fun q => s.hits q + if s.p = q then 1 else 0 }
+def Ant.turn : Dir → Bool → Dir :=
+fun x x_1 =>
+  match x, x_1 with
+  | Dir.n, false => Dir.e
+  | Dir.n, true => Dir.w
+  | Dir.e, false => Dir.s
+  | Dir.e, true => Dir.n
+  | Dir.s, false => Dir.w
+  | Dir.s, true => Dir.e
+  | Dir.w, false => Dir.n
+  | Dir.w, true => Dir.s
+Ant.triple (i : Nat) :
+  combined i = [(12 + 2 * ↑i, 66 + 2 * ↑i), (13 + 2 * ↑i, 68 + 2 * ↑i), (17 + 2 * ↑i, 71 + 2 * ↑i)] ++ base
+Ant.interlace (i : Nat) : published i = combined (9 + 2 * i) ∧ twin i = combined (10 + 2 * i)
+Ant.statement :
+  (∀ (i : Nat),
+      (combined i).length = 16 ∧
+        (combined i).Nodup ∧
+          (∀ (p : Pt), ∃ t, (run (fun q => decide (q ∈ combined i)) t).p = p) ∧
+            ∀ (p : Pt),
+              ∃ n, 1 ≤ n ∧ n ≤ 12 ∧ ∃ t, ∀ (s : Nat), s ≥ t → (run (fun q => decide (q ∈ combined i)) s).hits p = n) ∧
+    ∀ (i j a b : Nat),
+      i ≠ j ∨ a ≠ b →
+        ∀ (N : Nat),
+          ∃ k,
+            k ≥ N ∧
+              readAt (fun q => decide (q ∈ combined i)) (a + k) ≠ readAt (fun q => decide (q ∈ combined j)) (b + k)
+Ant.combined_family : Family combined
+Ant.attained (i : Nat) :
+  (∃ t, ∀ (s : Nat), s ≥ t → (run (seed (param i)) s).hits (-2, 2) = 1) ∧
+    ∃ t, ∀ (s : Nat), s ≥ t → (run (seed (param i)) s).hits (-1, -4) = 12
+Ant.rigid_tails (i j a b : Nat) (e : Same (seed (param i)) (seed (param j)) a b) : i = j ∧ a = b
+Ant.bit_difference (i j a b : Nat) (h : i ≠ j ∨ a ≠ b) (N : Nat) :
+  ∃ k, k ≥ N ∧ repeatBit (seed (param i)) (a + k) ≠ repeatBit (seed (param j)) (b + k)
+Ant.disjoint_tails (i j : Nat) : Different (fun p => decide (p ∈ published i)) fun p => decide (p ∈ twin j)
+Ant.box_count (R i : Nat) : FitsBox (↑R) (combined i) ↔ i < (R - 69) / 2
+Ant.exact_onset (k : Int) : (∀ (j : Int), k ≤ j → Covers (seed (2 * j))) ↔ 19 ≤ k
+Ant.previous_highway : Density.Highway.HighwayFrom (Density.Highway.fromList (marks 36)) 122731
+Ant.between_fails : ¬Covers (seed 39)
+'Ant.Valid.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.global_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.sixteen' depends on axioms: [propext, Quot.sound]
+'Ant.family_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Even.chunkA' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Even.chunkB' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Odd.chunkA' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Odd.chunkB' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Even.initial' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Odd.initial' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.checked' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.statement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.combined_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.twin_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.published_family' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.disjoint_tails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.late_difference' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.rigid_tails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.attained' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.box_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.no_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.rigid_bits' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.bit_difference' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Fast.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fast.view_run' depends on axioms: [propext, Quot.sound]
+'Ant.previous_highway' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.between_highway' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.between_fails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.previous_fails' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.exact_onset' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+All 26 modules passed.
+Building WordCheck
+Linking Lean-generated word checker
+Building WordEven
+Building WordOdd
+Building WordSound
+Building WordTimes
+Building WordRigid
+Building WordResult
+Building WordSpectrum
+Building WordDecode
+Building WordAudit
+def Ant.Mark.letters : List Bool :=
+[false, true, false, true, false, false, true, true]
+def Ant.Mark.matchesAt : Board → Nat → List Bool → Bool :=
+fun B t x =>
+  List.brecOn (motive := fun x => Nat → Bool) x
+    (fun x f t =>
+      (match (motive := (x : List Bool) → List.below (motive := fun x => Nat → Bool) x → Bool) x with
+        | [] => fun x => true
+        | b :: bs => fun x => decide (readAt B t = b) && x.1 (t + 1))
+        f)
+    t
+def Ant.Mark.flags : Board → Nat → Bool :=
+fun B t => matchesAt B t letters
+def Ant.Mark.Recurrent : Board → Nat → Prop :=
+fun B g => ∀ (N : Nat), ∃ t, t ≥ N ∧ matchesAt B t letters = true ∧ matchesAt B (t + g) letters = true
+def Ant.Mark.Largest : Board → Nat → Prop :=
+fun B g => Recurrent B g ∧ ∀ (d : Nat), Recurrent B d → d ≤ g
+def Ant.Mark.code : Nat → Nat :=
+fun i => (if i % 2 = 0 then 88 else 196) + 32 * (i / 2)
+Ant.Mark.word_spacing (i : Nat) : Largest (seed (param i)) (code i)
+Ant.Mark.rigid_flags (i j a b : Nat)
+  (h : ∀ (t : Nat), flags (seed (param i)) (a + t) = flags (seed (param j)) (b + t)) : i = j ∧ a = b
+Ant.Mark.flag_difference (i j a b : Nat) (h : i ≠ j ∨ a ≠ b) (N : Nat) :
+  ∃ k, k ≥ N ∧ flags (seed (param i)) (a + k) ≠ flags (seed (param j)) (b + k)
+Ant.Mark.via_flags (i j a b : Nat) (h : Same (seed (param i)) (seed (param j)) a b) : i = j ∧ a = b
+'Ant.Mark.probe_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.recurring_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.largest_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.code_injective' depends on axioms: [propext, Quot.sound]
+'Ant.Mark.same_cut' depends on axioms: [propext, Quot.sound]
+'Ant.Mark.checkEven' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Mark.checkOdd' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Ant.Mark.word_spacing' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.Mark.rigid_flags' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.Mark.flag_difference' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.Mark.via_flags' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+def Ant.Mark.Consecutive : Board → Nat → Prop :=
+fun B d =>
+  0 < d ∧
+    ∀ (N : Nat),
+      ∃ t, t ≥ N ∧ flags B t = true ∧ flags B (t + d) = true ∧ ∀ (r : Nat), t < r → r < t + d → flags B r = false
+def Ant.Mark.Scheduled : Board → Bool → Int → Prop :=
+fun B o z => ∃ N, ∀ (t : Nat), t ≥ N → (flags B t = true ↔ ∃ k, z + 60 ≤ k ∧ ↑t ∈ times o k z)
+def Ant.Mark.times : Bool → Int → Int → List Int :=
+fun o k z =>
+  if o = true then
+    [time k z 728 (-626) (-48), time k z 984 (-354) (-48), time k z 984 (-122) (-80), time k z 984 (-78) (-80),
+      time k z 856 (-492) (-48), time k z 920 (-331) (-48)]
+  else
+    [time k z 728 (-682) (-48), time k z 984 (-346) (-48), time k z 728 (-558) (-80), time k z 728 (-514) (-80),
+      time k z 856 (-548) (-48), time k z 920 (-387) (-48)]
+Ant.Mark.family_schedule (i : Nat) :
+  ∃ z o, 10 ≤ z ∧ (param i = 4 * z + if o = true then -2 else 0) ∧ Scheduled (seed (param i)) o z
+Ant.Mark.gaps (i d : Nat) :
+  (Consecutive (seed (param i)) d ↔ d = 44 ∨ d = code i - 44) ∧
+    (Recurrent (seed (param i)) d ↔ d = 0 ∨ d = 44 ∨ d = code i - 44 ∨ d = code i)
+'Ant.Mark.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.exact_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.family_schedule' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.Mark.gaps' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+def Ant.Mark.Trigger : Board → Nat → Prop :=
+fun B t => 44 ≤ t ∧ flags B (t - 44) = false ∧ flags B t = true ∧ flags B (t + 44) = true
+def Ant.Mark.Reading : Board → Nat → Nat → Prop :=
+fun B t d => 44 < d ∧ flags B (t + d) = true ∧ ∀ (r : Nat), t + 44 < r → r < t + d → flags B r = false
+def Ant.Mark.Decodes : Board → Nat → Prop :=
+fun B m =>
+  (∀ (n : Nat), ∃ t, t ≥ n ∧ Trigger B t) ∧ ∃ N, ∀ (t : Nat), t ≥ N → Trigger B t → ∀ (d : Nat), Reading B t d ↔ d = m
+def Ant.Mark.decode : Nat → Nat :=
+fun m => if m % 32 = 24 then 2 * ((m - 88) / 32) else 2 * ((m - 196) / 32) + 1
+Ant.Mark.decoder (i : Nat) : Decodes (seed (param i)) (code i)
+Ant.Mark.identify_from_reading (i : Nat) :
+  ∃ N,
+    ∀ (t : Nat),
+      t ≥ N →
+        Trigger (seed (param i)) t →
+          (∃ d, Reading (seed (param i)) t d) ∧ ∀ (d : Nat), Reading (seed (param i)) t d → decode d = i
+'Ant.Mark.decode_code' depends on axioms: [propext, Quot.sound]
+'Ant.Mark.triggers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.eventual_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.reads_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ant.Mark.decoder' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Ant.Mark.identify_from_reading' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+All 36 modules passed.
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Building Seven
+Passed Case18
+Passed Case17
+Passed Case16
+Passed Case15
+Passed Case14
+Passed Case13
+Passed Case4
+Passed Schedules
+Passed Rigidity
+Passed Bridge
+def Earlier.base : List Earlier.Pt :=
+[(-3, -2), (-4, -2), (-5, -1), (-3, 1), (-9, -6), (-8, -7), (-7, -8), (-6, -7), (-6, -6), (4, 1), (-4, 8), (2, 9),
+  (-2, 8)]
+def Earlier.marks : Int → List Earlier.Pt :=
+fun n => [(12 + 2 * n, 66 + 2 * n), (13 + 2 * n, 68 + 2 * n), (17 + 2 * n, 71 + 2 * n)] ++ Earlier.base
+def Earlier.seed : Int → Earlier.Pt → Bool :=
+fun n p => decide (p ∈ Earlier.marks n)
+def Earlier.Covers : Int → Prop :=
+fun n =>
+  (Earlier.marks n).length = 16 ∧
+    (Earlier.marks n).Nodup ∧
+      (∀ (p : Earlier.Pt),
+          (∃ t, (Earlier.run (Earlier.seed n) t).p = p) ∧
+            ∃ k, 1 ≤ k ∧ k ≤ 12 ∧ ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits p = k) ∧
+        (∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits (-2, 2) = 1) ∧
+          ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits (-1, -4) = 12
+def Earlier.indices : List Int :=
+[-18, -17, -16, -15, -14, -13, -4]
+def Earlier.fitsBox : Int → Int → Prop :=
+fun n R => ∀ (p : Earlier.Pt), p ∈ Earlier.marks n → -R ≤ p.fst ∧ p.fst ≤ R ∧ -R ≤ p.snd ∧ p.snd ≤ R
+Earlier.all_seven (n : Int) (h : n ∈ Earlier.indices) : Earlier.Covers n
+Earlier.exact_radius {n : Int} (h : n ∈ Earlier.indices) (R : Int) : Earlier.fitsBox n R ↔ 71 + 2 * n ≤ R
+'Earlier.Valid.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.exhaustive' depends on axioms: [propext, Quot.sound]
+'Earlier.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Case18.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case17.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case16.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case15.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case14.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case13.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Case4.result' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.all_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Earlier.Mark.letters : List Bool :=
+[false, true, false, true, false, false, true, true]
+def Earlier.Mark.matchesAt : Earlier.Board → Nat → List Bool → Bool :=
+fun B t x =>
+  List.brecOn (motive := fun x => Nat → Bool) x
+    (fun x f t =>
+      (match (motive := (x : List Bool) → List.below (motive := fun x => Nat → Bool) x → Bool) x with
+        | [] => fun x => true
+        | b :: bs => fun x => decide ((Earlier.run B t).read B = b) && x.1 (t + 1))
+        f)
+    t
+def Earlier.Mark.coeffs : Int → List (Int × Int) :=
+fun o =>
+  if o = -18 then [(728, -730), (856, -540), (920, -379), (984, -394), (984, -178), (984, -134)]
+  else
+    if o = -17 then [(728, -722), (728, -614), (728, -570), (856, -596), (920, -435), (984, -450)]
+    else
+      if o = -16 then [(728, -778), (856, -588), (920, -427), (984, -442), (984, -258), (984, -214)]
+      else
+        if o = -15 then [(728, -770), (728, -694), (728, -650), (856, -644), (920, -483), (984, -498)]
+        else
+          if o = -14 then [(728, -826), (856, -636), (920, -475), (984, -490), (984, -338), (984, -294)]
+          else
+            if o = -13 then [(728, -818), (728, -774), (728, -730), (856, -692), (920, -531), (984, -546)]
+            else if o = -4 then [(808, -200), (872, -39), (936, -86), (1192, 602)] else []
+def Earlier.Mark.Schedule : Int → Prop :=
+fun o =>
+  (∃ N,
+      ∀ (t : Nat),
+        t ≥ N →
+          Earlier.Mark.matchesAt (Earlier.seed o) t Earlier.Mark.letters = true →
+            ∃ k, 0 ≤ k ∧ ↑t ∈ Earlier.Mark.times o k) ∧
+    ∀ (k : Int),
+      40 ≤ k →
+        ∀ (s : Int),
+          s ∈ Earlier.Mark.times o k →
+            ∃ t, ↑t = s ∧ Earlier.Mark.matchesAt (Earlier.seed o) t Earlier.Mark.letters = true
+def Earlier.Mark.agrees : Int → Int → Nat → Nat → Prop :=
+fun i j a b => ∀ (t : Nat), Earlier.Mark.flag i (a + t) = Earlier.Mark.flag j (b + t)
+def Earlier.Mark.upper : Int → List Earlier.Mark.Row → Prop :=
+fun j rows =>
+  ∃ N, ∀ (t : Nat), t ≥ N → Earlier.Mark.flag j t = true → ∃ k, 0 ≤ k ∧ ↑t ∈ List.map (Earlier.Mark.value k) rows
+def Earlier.Mark.published : Bool → Int → List Earlier.Mark.Row :=
+fun o z =>
+  if o = true then
+    [(728, -626 - 48 * z), (984, -354 - 48 * z), (984, -122 - 80 * z), (984, -78 - 80 * z), (856, -492 - 48 * z),
+      (920, -331 - 48 * z)]
+  else
+    [(728, -682 - 48 * z), (984, -346 - 48 * z), (728, -558 - 80 * z), (728, -514 - 80 * z), (856, -548 - 48 * z),
+      (920, -387 - 48 * z)]
+Earlier.Mark.all_schedules (o : Int) (h : o ∈ Earlier.indices) : Earlier.Mark.Schedule o
+Earlier.Mark.rigid (i j : Int) (hi : i ∈ Earlier.indices) (hj : j ∈ Earlier.indices) (a b : Nat)
+  (e : Earlier.Mark.agrees i j a b) : i = j ∧ a = b
+Earlier.Mark.different {i j z : Int} {o : Bool} (hi : i ∈ Earlier.indices) (hz : 10 ≤ z)
+  (up : Earlier.Mark.upper j (Earlier.Mark.published o z)) (a b : Nat) : ¬Earlier.Mark.agrees i j a b
+'Earlier.Mark.establish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Mark.all_schedules' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Mark.rigid' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Mark.different' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Ant.Mark.family_schedule (i : Nat) :
+  ∃ z o, 10 ≤ z ∧ (Ant.param i = 4 * z + if o = true then -2 else 0) ∧ Ant.Mark.Scheduled (Ant.seed (Ant.param i)) o z
+def Earlier.Mark.domain : Int → Prop :=
+fun i => i ∈ Earlier.indices ∨ 0 ≤ i
+Earlier.Mark.apart (i : Int) (hi : i ∈ Earlier.indices) (j a b : Nat) : ¬Earlier.Mark.agrees i (↑j) a b
+Earlier.Mark.combined (i j : Int) (hi : Earlier.Mark.domain i) (hj : Earlier.Mark.domain j) (a b : Nat)
+  (h : Earlier.Mark.agrees i j a b) : i = j ∧ a = b
+'Earlier.Mark.combined' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Passed Join
+Replay passed
+Building Highway
+'Density.Highway.Certificate.blocks' depends on axioms: [propext, Quot.sound]
+'Density.Highway.check_sound' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.Certificate.upper_transport' depends on axioms: [propext, Quot.sound]
+'Density.Highway.highway_of_certificate' depends on axioms: [propext, Quot.sound]
+'Density.Highway.HighwayFrom.not_cover' depends on axioms: [propext, Quot.sound]
+'Density.Highway.verify_sound' depends on axioms: [propext, Quot.sound]
+Building Seven
+Building FiniteKernel
+Building FiniteTools
+Building HWExit
+'Earlier.via_exit' depends on axioms: [propext, Quot.sound]
+Building Positive
+'Earlier.positive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Ant13
+Building Contact
+Building Colors
+Building Segment
+Building Rows
+Building Fold
+'Earlier.Patch.locate_ok' depends on axioms: [propext, Quot.sound]
+Building LookupCore
+Building Route
+Building Path154
+Building Path180
+Building Path240
+Building Lookup
+Building Local
+Building SoundRoute
+Building Finite72
+'Earlier.finite_negative' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Finite167
+'Earlier.finite_negative167' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Diagonal
+'Earlier.Diagonal.classification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.identify' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Conclusion
+def Earlier.base : List Earlier.Pt :=
+[(-3, -2), (-4, -2), (-5, -1), (-3, 1), (-9, -6), (-8, -7), (-7, -8), (-6, -7), (-6, -6), (4, 1), (-4, 8), (2, 9),
+  (-2, 8)]
+def Earlier.marks : Int → List Earlier.Pt :=
+fun n => [(12 + 2 * n, 66 + 2 * n), (13 + 2 * n, 68 + 2 * n), (17 + 2 * n, 71 + 2 * n)] ++ Earlier.base
+def Earlier.seed : Int → Earlier.Pt → Bool :=
+fun n p => decide (p ∈ Earlier.marks n)
+def Earlier.turn : Earlier.Dir → Bool → Earlier.Dir :=
+fun x x_1 =>
+  match x, x_1 with
+  | Earlier.Dir.n, false => Earlier.Dir.e
+  | Earlier.Dir.n, true => Earlier.Dir.w
+  | Earlier.Dir.e, false => Earlier.Dir.s
+  | Earlier.Dir.e, true => Earlier.Dir.n
+  | Earlier.Dir.s, false => Earlier.Dir.w
+  | Earlier.Dir.s, true => Earlier.Dir.e
+  | Earlier.Dir.w, false => Earlier.Dir.n
+  | Earlier.Dir.w, true => Earlier.Dir.s
+def Earlier.step : Earlier.Board → Earlier.State → Earlier.State :=
+fun B s =>
+  let d' := Earlier.turn s.d (s.read B);
+  { p := Earlier.go s.p d', d := d', hits := fun q => s.hits q + if s.p = q then 1 else 0 }
+def Earlier.run : Earlier.Board → Nat → Earlier.State :=
+fun B x =>
+  Nat.brecOn x fun x f =>
+    (match (motive := (x : Nat) → Nat.below x → Earlier.State) x with
+      | 0 => fun x => { p := (0, 0), d := Earlier.Dir.n, hits := fun x => 0 }
+      | k.succ => fun x => Earlier.step B x.1)
+      f
+def Earlier.Diagonal.coversPlane : Int → Prop :=
+fun n => ∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.seed n) t).p = p
+def Earlier.Covers : Int → Prop :=
+fun n =>
+  (Earlier.marks n).length = 16 ∧
+    (Earlier.marks n).Nodup ∧
+      (∀ (p : Earlier.Pt),
+          (∃ t, (Earlier.run (Earlier.seed n) t).p = p) ∧
+            ∃ k, 1 ≤ k ∧ k ≤ 12 ∧ ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits p = k) ∧
+        (∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits (-2, 2) = 1) ∧
+          ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.seed n) t).hits (-1, -4) = 12
+def Earlier.Diagonal.highway : Int → Prop :=
+fun n =>
+  ∃ T d,
+    (d.fst = 2 ∨ d.fst = -2) ∧
+      (d.snd = 2 ∨ d.snd = -2) ∧
+        ∀ (t : Nat),
+          T ≤ t →
+            let a := Earlier.run (Earlier.seed n) t;
+            let b := Earlier.run (Earlier.seed n) (t + 104);
+            b.p = (a.p.fst + d.fst, a.p.snd + d.snd) ∧ b.d = a.d ∧ b.read (Earlier.seed n) = a.read (Earlier.seed n)
+def Earlier.Diagonal.atX : Int → Earlier.Pt → Bool :=
+fun x p => decide (p ∈ [(x, x + 54), (x + 1, x + 56), (x + 5, x + 59)] ++ Earlier.base)
+def Earlier.Mark.agrees : Int → Int → Nat → Nat → Prop :=
+fun i j a b => ∀ (t : Nat), Earlier.Mark.flag i (a + t) = Earlier.Mark.flag j (b + t)
+def Earlier.Mark.letters : List Bool :=
+[false, true, false, true, false, false, true, true]
+Earlier.Diagonal.complete (n : Int) :
+  (Earlier.marks n).length = 16 ∧
+    (Earlier.marks n).Nodup ∧
+      ((∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.seed n) t).p = p) ↔ 0 ≤ n ∨ -18 ≤ n ∧ n ≤ -13 ∨ n = -4) ∧
+        (Earlier.Diagonal.highway n ↔ n < 0 ∧ (n < -18 ∨ -13 < n) ∧ n ≠ -4) ∧
+          (Earlier.Diagonal.coversPlane n → Earlier.Covers n)
+Earlier.Diagonal.even_anchors (x : Int) (hx : x % 2 = 0) :
+  (∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p) ↔ 12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4
+Earlier.Diagonal.identify {i j : Int} (hi : Earlier.Diagonal.coversPlane i) (hj : Earlier.Diagonal.coversPlane j)
+  (a b : Nat) (h : Earlier.Mark.agrees i j a b) : i = j ∧ a = b
+'Earlier.Segment.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Patch.locate_ok' depends on axioms: [propext, Quot.sound]
+'Earlier.Patch.seek_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.Thirteen.correctness' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Thirteen.start' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Thirteen.testColor_ok' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Thirteen.blank_of_far' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.via_exit' depends on axioms: [propext, Quot.sound]
+'Earlier.Patch.sound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.tail154' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.tail180' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.tail240' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.finite_highway167' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.tail' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.positive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.all_seven' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.classification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.complete' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.even_anchors' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.identify' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS: diagonal classification
+Building Footprint
+def Earlier.fitsBox : Int → Int → Prop :=
+fun n R => ∀ (p : Earlier.Pt), p ∈ Earlier.marks n → -R ≤ p.fst ∧ p.fst ≤ R ∧ -R ≤ p.snd ∧ p.snd ≤ R
+def Earlier.Diagonal.rectangle : Int → Int → Int → Int → Int → Prop :=
+fun n x y w h => ∀ (p : Earlier.Pt), p ∈ Earlier.marks n → x ≤ p.fst ∧ p.fst < x + w ∧ y ≤ p.snd ∧ p.snd < y + h
+def Earlier.Diagonal.square : Int → Int → Prop :=
+fun n s => ∃ x y, Earlier.Diagonal.rectangle n x y s s
+Earlier.Diagonal.centered {n : Int} (c : Earlier.Diagonal.coversPlane n) (R : Int) :
+  Earlier.fitsBox n R ↔ 71 + 2 * n ≤ R
+Earlier.Diagonal.side {n : Int} (c : Earlier.Diagonal.coversPlane n) (s : Int) :
+  Earlier.Diagonal.square n s ↔ 80 + 2 * n ≤ s
+Earlier.Diagonal.min_square (n : Int) :
+  (Earlier.Diagonal.coversPlane n ∧ Earlier.Diagonal.square n 44 ↔ n = -18) ∧
+    (Earlier.Diagonal.coversPlane n ∧ Earlier.fitsBox n 35 ↔ n = -18) ∧
+      (Earlier.Diagonal.coversPlane n → ¬Earlier.Diagonal.square n 43 ∧ ¬Earlier.fitsBox n 34)
+Earlier.Diagonal.area {n x y w h : Int} (c : Earlier.Diagonal.coversPlane n)
+  (f : Earlier.Diagonal.rectangle n x y w h) : 1026 ≤ w * h ∧ (w * h = 1026 → n = -13)
+Earlier.Diagonal.min_rectangle :
+  Earlier.Diagonal.coversPlane (-13) ∧ Earlier.Diagonal.rectangle (-13) (-14) (-8) 19 54 ∧ 19 * 54 = 1026
+'Earlier.Diagonal.centered' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.side' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.min_square' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.area' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Diagonal.min_rectangle' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS: starting footprints

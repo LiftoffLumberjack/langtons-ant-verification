@@ -1,0 +1,98 @@
+Building Classify
+Earlier.FullDiagonal.classify_correct (x : Int) :
+  (Earlier.FullDiagonal.classify x = none ↔ Earlier.FullDiagonal.covers x) ∧
+    ∀ (t : Nat) (d : Earlier.Pt),
+      Earlier.FullDiagonal.classify x = some (t, d) →
+        ¬Earlier.FullDiagonal.covers x ∧
+          Earlier.OddTiming.Exact x (↑t) d ∧ ∀ (U P : Nat), 0 < P → (Earlier.OddTiming.turns x U P ↔ t ≤ U ∧ 104 ∣ P)
+'Earlier.FullDiagonal.classify_correct' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.FullDiagonal.consecutive' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building Query
+Building Agreement
+Building Divergence
+Earlier.Agreement.first_difference (x y : Int) (hx : 12 ≤ x) (he : x % 2 = 0) (hn : y = x - 1 ∨ y = x + 1) :
+  Earlier.FullDiagonal.covers x ∧
+    Earlier.OddSetup.Escapes y ∧
+      (∀ (t : Nat),
+          ↑t ≤ Earlier.Agreement.start x →
+            Earlier.run (Earlier.Diagonal.atX x) t = Earlier.run (Earlier.Diagonal.atX y) t) ∧
+        (∀ (t : Nat), ↑t < Earlier.Agreement.start x → Earlier.Agreement.read x t = Earlier.Agreement.read y t) ∧
+          Earlier.Agreement.read x (Earlier.Agreement.start x).toNat ≠
+            Earlier.Agreement.read y (Earlier.Agreement.start x).toNat
+Earlier.Agreement.no_fixed_recording (n : Nat) :
+  ¬∃ judge, ∀ (x : Int), judge (Earlier.Agreement.initialTurns n x) = true ↔ Earlier.FullDiagonal.covers x
+Earlier.Agreement.million :
+  Earlier.FullDiagonal.covers 1000000 ∧
+    Earlier.OddSetup.Escapes 1000001 ∧
+      (∀ (t : Nat), t < 16001826051720 → Earlier.Agreement.read 1000000 t = Earlier.Agreement.read 1000001 t) ∧
+        Earlier.Agreement.read 1000000 16001826051720 ≠ Earlier.Agreement.read 1000001 16001826051720
+'Earlier.Agreement.first_difference' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Agreement.no_fixed_recording' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Agreement.million' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+def Earlier.FullDiagonal.classify : Int → Option (Nat × Earlier.Pt) :=
+fun x =>
+  if x % 2 = 0 ∧ (12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4) then none
+  else some ((Earlier.FullDiagonal.first x).toNat, Earlier.FullDiagonal.direction x)
+def Earlier.Agreement.start : Int → Int :=
+fun x => 16 * (x * x) + Earlier.Agreement.linear x * x + Earlier.Agreement.constantTerm x
+def Earlier.Agreement.linear : Int → Int :=
+fun x => if x % 2 = 0 then 1826 else 1858
+def Earlier.Agreement.constantTerm : Int → Int :=
+fun x => if x % 2 = 0 then if x % 4 = 0 then 51720 else 51688 else if x % 4 = 1 then 53540 else 53572
+def Earlier.Agreement.read : Int → Nat → Bool :=
+fun x t => (Earlier.run (Earlier.Diagonal.atX x) t).read (Earlier.Diagonal.atX x)
+def Earlier.Agreement.initialTurns : (n : Nat) → Int → Fin n → Bool :=
+fun n x i => Earlier.Agreement.read x ↑i
+Earlier.FullDiagonal.classify_correct (x : Int) :
+  (Earlier.FullDiagonal.classify x = none ↔ Earlier.FullDiagonal.covers x) ∧
+    ∀ (t : Nat) (d : Earlier.Pt),
+      Earlier.FullDiagonal.classify x = some (t, d) →
+        ¬Earlier.FullDiagonal.covers x ∧
+          Earlier.OddTiming.Exact x (↑t) d ∧ ∀ (U P : Nat), 0 < P → (Earlier.OddTiming.turns x U P ↔ t ≤ U ∧ 104 ∣ P)
+Earlier.FullDiagonal.consecutive (k : Nat) :
+  Earlier.FullDiagonal.covers (12 + 2 * ↑k) ∧ ¬Earlier.FullDiagonal.covers (13 + 2 * ↑k)
+Earlier.Agreement.exact_contact (x : Int) (hx : 11 ≤ x) :
+  0 ≤ Earlier.Agreement.start x ∧
+    (∀ (t : Nat),
+        ↑t < Earlier.Agreement.start x → ¬(Earlier.run Earlier.Thirteen.seed t).p ∈ Earlier.OddSetup.added x) ∧
+      (Earlier.run Earlier.Thirteen.seed (Earlier.Agreement.start x).toNat).p = (x, x + 54) ∧
+        (Earlier.run Earlier.Thirteen.seed (Earlier.Agreement.start x).toNat).d = Earlier.Dir.n
+Earlier.Agreement.ten (x : Int) (he : x % 2 = 0) : Earlier.Agreement.start (x - 1) = Earlier.Agreement.start x + 10
+Earlier.Agreement.first_difference (x y : Int) (hx : 12 ≤ x) (he : x % 2 = 0) (hn : y = x - 1 ∨ y = x + 1) :
+  Earlier.FullDiagonal.covers x ∧
+    Earlier.OddSetup.Escapes y ∧
+      (∀ (t : Nat),
+          ↑t ≤ Earlier.Agreement.start x →
+            Earlier.run (Earlier.Diagonal.atX x) t = Earlier.run (Earlier.Diagonal.atX y) t) ∧
+        (∀ (t : Nat), ↑t < Earlier.Agreement.start x → Earlier.Agreement.read x t = Earlier.Agreement.read y t) ∧
+          Earlier.Agreement.read x (Earlier.Agreement.start x).toNat ≠
+            Earlier.Agreement.read y (Earlier.Agreement.start x).toNat
+Earlier.Agreement.arbitrary_delay (n : Nat) :
+  ∃ x,
+    ↑n < x ∧
+      Earlier.FullDiagonal.covers x ∧
+        Earlier.OddSetup.Escapes (x + 1) ∧ Earlier.Agreement.initialTurns n x = Earlier.Agreement.initialTurns n (x + 1)
+Earlier.Agreement.no_fixed_recording (n : Nat) :
+  ¬∃ judge, ∀ (x : Int), judge (Earlier.Agreement.initialTurns n x) = true ↔ Earlier.FullDiagonal.covers x
+Earlier.Agreement.million :
+  Earlier.FullDiagonal.covers 1000000 ∧
+    Earlier.OddSetup.Escapes 1000001 ∧
+      (∀ (t : Nat), t < 16001826051720 → Earlier.Agreement.read 1000000 t = Earlier.Agreement.read 1000001 t) ∧
+        Earlier.Agreement.read 1000000 16001826051720 ≠ Earlier.Agreement.read 1000001 16001826051720
+'Earlier.FullDiagonal.classify_correct' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Agreement.exact_contact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Agreement.first_difference' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Agreement.no_fixed_recording' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.Agreement.million' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS. Certified classifier and exact initial agreement.
+PASS. All 353 odd and 167 even survey entries agree.
+PASS. The Python and Lean programs agree for all 1,201 integers from -600 to 600.
+PASS. They also agree on all eight residue classes near both signs of 10^100.
+The general proof is in Lean. This comparison covers only the listed inputs.
+x,outcome,onset,dx,dy
+12,coverage,,,
+13,highway,147623,2,2
+-27,highway,21599,-2,2
+-38,highway,20480,-2,2
+1000000,coverage,,,
+1000001,highway,16002015088763,-2,2

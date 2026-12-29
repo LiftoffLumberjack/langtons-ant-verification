@@ -1,0 +1,235 @@
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
+Reusing supplied compiled parent. Rechecking the full odd extension from source.
+Building OddStart
+Building OddSetup
+'Earlier.OddSetup.firstContact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.reduceClassification' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Earlier.OddSetup.firstContact (b : Earlier.OddSetup.Branch) (h : Nat) :
+  let B := Earlier.OddSetup.startBoard (Earlier.OddSetup.xAt b h);
+  let s := Earlier.run B (Earlier.OddSetup.time b h);
+  ↑(Earlier.OddSetup.time b h) = (Earlier.OddSetup.clock b).atP (Earlier.Thirteen.arg h) ∧
+    (∀ (t : Nat),
+        t < Earlier.OddSetup.time b h → ¬(Earlier.run B t).p ∈ Earlier.OddSetup.added (Earlier.OddSetup.xAt b h)) ∧
+      s.p = Earlier.OddSetup.site b h (Earlier.OddSetup.delta b) ∧
+        s.d = Earlier.OddSetup.heading b ∧
+          ∀ (p : Earlier.Pt),
+            s.hits p =
+              Earlier.prior (Earlier.Thirteen.chart Earlier.Thirteen.atlas p)
+                ((Earlier.OddSetup.clock b).atP (Earlier.Thirteen.arg h))
+Earlier.OddSetup.reduceClassification (middle : ∀ (i : Nat), i < 214 → Earlier.OddSetup.Escapes (-253 + 2 * ↑i))
+  (tails : ∀ (b : Earlier.OddSetup.Branch) (h : Nat), Earlier.OddSetup.Escapes (Earlier.OddSetup.xAt b h)) (x : Int) :
+  (∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p) ↔
+    x % 2 = 0 ∧ (12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4)
+Building OddConclusion
+Earlier.OddSetup.combine (odd : ∀ (x : Int), x % 2 = 1 → Earlier.OddSetup.Escapes x) (x : Int) :
+  Earlier.OddSetup.Combined x
+'Earlier.OddSetup.combine' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building OddMiddle
+Earlier.OddSetup.middle_of_pass {data : List (Nat × Earlier.Pt)} (ok : Earlier.OddSetup.middlePass data = true)
+  (i : Nat) : i < 214 → Earlier.OddSetup.Escapes (-253 + 2 * ↑i)
+'Earlier.OddSetup.middle_of_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Earlier.OddSetup.after_middle {data : List (Nat × Earlier.Pt)} (ok : Earlier.OddSetup.middlePass data = true)
+  (tails : ∀ (b : Earlier.OddSetup.Branch) (h : Nat), Earlier.OddSetup.Escapes (Earlier.OddSetup.xAt b h)) (x : Int) :
+  (∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p) ↔
+    x % 2 = 0 ∧ (12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4)
+'Earlier.OddSetup.after_middle' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building OddCandidates
+Earlier.OddSetup.prepared_middle (ok : Earlier.OddSetup.middlePass Earlier.OddSetup.candidates = true) (i : Nat) :
+  i < 214 → Earlier.OddSetup.Escapes (-253 + 2 * ↑i)
+'Earlier.OddSetup.prepared_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OddExit
+Building OddColors
+Building OddRoute
+Building OddLocal
+Building OddSound
+Building OddPath1
+Building OddPath2
+Building OddPath3
+Building OddPath4
+Building OddPath5
+Building OddWindow
+Building OddWindowTest
+Building OddExitRun
+'Earlier.OddPatch.exit_run' depends on axioms: [propext, Quot.sound]
+Building OddLookBack
+Building OddBridge
+Earlier.OddSetup.bridge (b : Earlier.OddSetup.Branch) (m : Nat) (hm : m < Earlier.OddSetup.limit b) :
+  Earlier.OddSetup.Escapes (Earlier.OddSetup.xAt b m)
+'Earlier.OddSetup.bridge' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building OddFinite
+'Earlier.OddSetup.finite' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Earlier.OddSetup.finite (i : Nat) : i < 214 → Earlier.OddSetup.Escapes (-253 + 2 * ↑i)
+Building OddTiming
+'Earlier.OddTiming.entry_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.OddTiming.onset_of_mismatch' depends on axioms: [propext, Quot.sound]
+Building OddTimeData
+Earlier.OddTiming.middle_exact (i : Nat) (hi : i < 214) :
+  Earlier.OddTiming.Exact (-253 + 2 * ↑i) (↑(Earlier.OddTiming.row i).fst) (Earlier.OddTiming.row i).snd
+Earlier.OddTiming.bridge_exact (b : Earlier.OddSetup.Branch) (m : Nat) (hm : m < Earlier.OddSetup.limit b) :
+  Earlier.OddTiming.Exact (Earlier.OddSetup.xAt b m)
+    ((Earlier.OddSetup.clock b).atP (Earlier.Thirteen.arg m) + Earlier.OddTiming.delay b m) (Earlier.OddPatch.drift b)
+'Earlier.OddTiming.middle_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddTiming.middle_bounds' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddTiming.bridge_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building OddPeriod
+Earlier.OddTiming.periods {x t : Int} {d : Earlier.Pt} (q : Earlier.OddTiming.Exact x t d) (T P : Nat) (hp : 0 < P) :
+  Earlier.OddTiming.turns x T P ↔ t ≤ ↑T ∧ 104 ∣ P
+'Earlier.OddTiming.periods' depends on axioms: [propext, Quot.sound]
+Building OddAll
+Earlier.OddSetup.odd_escape (x : Int) (hx : x % 2 = 1) : Earlier.OddSetup.Escapes x
+Earlier.OddSetup.coverage (x : Int) :
+  (∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p) ↔
+    x % 2 = 0 ∧ (12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4)
+'Earlier.OddSetup.odd_escape' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.complete' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS. Every integer diagonal placement classified.
+Building OddPeriodic
+Building OddPrecise
+'Earlier.OddPatch.precise' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building OddFarTime
+'Earlier.OddTiming.far_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building OddExact
+'Earlier.OddTiming.solve' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddTiming.formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building OddRanges
+'Earlier.OddTiming.ranges' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Building FullDiagonal
+Earlier.FullDiagonal.full (x : Int) :
+  Earlier.OddSetup.Combined x ∧
+    (¬Earlier.FullDiagonal.covers x →
+        Earlier.OddTiming.Exact x (Earlier.FullDiagonal.first x) (Earlier.FullDiagonal.direction x) ∧
+          20480 ≤ Earlier.FullDiagonal.first x ∧ (Earlier.FullDiagonal.first x = 20480 ↔ x = -38)) ∧
+      ∀ (T P : Nat),
+        0 < P →
+          (Earlier.OddTiming.turns x T P ↔ ¬Earlier.FullDiagonal.covers x ∧ Earlier.FullDiagonal.first x ≤ ↑T ∧ 104 ∣ P)
+'Earlier.FullDiagonal.full' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.FullDiagonal.alternate' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+def Earlier.base : List Earlier.Pt :=
+[(-3, -2), (-4, -2), (-5, -1), (-3, 1), (-9, -6), (-8, -7), (-7, -8), (-6, -7), (-6, -6), (4, 1), (-4, 8), (2, 9),
+  (-2, 8)]
+def Earlier.Diagonal.atX : Int → Earlier.Pt → Bool :=
+fun x p => decide (p ∈ [(x, x + 54), (x + 1, x + 56), (x + 5, x + 59)] ++ Earlier.base)
+def Earlier.OddSetup.Combined : Int → Prop :=
+fun x =>
+  (Earlier.OddSetup.added x ++ Earlier.base).length = 16 ∧
+    (Earlier.OddSetup.added x ++ Earlier.base).Nodup ∧
+      ((∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p) ↔
+          x % 2 = 0 ∧ (12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4)) ∧
+        ((∃ T d,
+              (d.fst = 2 ∨ d.fst = -2) ∧
+                (d.snd = 2 ∨ d.snd = -2) ∧
+                  ∀ (t : Nat),
+                    T ≤ t →
+                      let a := Earlier.run (Earlier.Diagonal.atX x) t;
+                      let b := Earlier.run (Earlier.Diagonal.atX x) (t + 104);
+                      b.p = (a.p.fst + d.fst, a.p.snd + d.snd) ∧
+                        b.d = a.d ∧ b.read (Earlier.Diagonal.atX x) = a.read (Earlier.Diagonal.atX x)) ↔
+            ¬(x % 2 = 0 ∧ (12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4))) ∧
+          ((∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p) →
+            (∀ (p : Earlier.Pt),
+                ∃ k, 1 ≤ k ∧ k ≤ 12 ∧ ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.Diagonal.atX x) t).hits p = k) ∧
+              (∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.Diagonal.atX x) t).hits (-2, 2) = 1) ∧
+                ∃ T, ∀ (t : Nat), t ≥ T → (Earlier.run (Earlier.Diagonal.atX x) t).hits (-1, -4) = 12)
+def Earlier.FullDiagonal.covers : Int → Prop :=
+fun x => ∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p
+def Earlier.FullDiagonal.first : Int → Int :=
+fun x => if x % 2 = 0 then Earlier.Diagonal.first ((x - 12) / 2) else (Earlier.OddTiming.answer x).fst
+def Earlier.FullDiagonal.direction : Int → Earlier.Pt :=
+fun x => if x % 2 = 0 then Earlier.Diagonal.direction ((x - 12) / 2) else (Earlier.OddTiming.answer x).snd
+def Earlier.OddTiming.answer : Int → Int × Earlier.Pt :=
+fun x =>
+  if 175 ≤ x then
+    Earlier.OddTiming.sequence (if x % 4 = 3 then Earlier.OddSetup.Branch.neA else Earlier.OddSetup.Branch.neB)
+      ((x - 175) / 4).toNat
+  else
+    if x ≤ -255 then
+      Earlier.OddTiming.sequence (if x % 4 = 1 then Earlier.OddSetup.Branch.swA else Earlier.OddSetup.Branch.swB)
+        ((-255 - x) / 4).toNat
+    else
+      let e := Earlier.OddTiming.row ((x + 253) / 2).toNat;
+      (↑e.fst, e.snd)
+def Earlier.OddTiming.Exact : Int → Int → Earlier.Pt → Prop :=
+fun x t d =>
+  0 < t ∧
+    Earlier.OddTiming.byShift x t.toNat d ∧
+      ∀ (T : Nat),
+        (Density.Highway.HighwayFrom (Earlier.OddTiming.initial x) T ↔ t ≤ ↑T) ∧
+          (Earlier.OddTiming.byTurns x T ↔ t ≤ ↑T)
+def Earlier.OddTiming.byShift : Int → Nat → Earlier.Pt → Prop :=
+fun x T d =>
+  Density.Highway.Diagonal d ∧
+    ∀ (t : Nat),
+      T ≤ t →
+        Density.Highway.Echo d (Density.Highway.run (Earlier.OddTiming.initial x) t)
+          (Density.Highway.run (Earlier.OddTiming.initial x) (t + 104))
+def Earlier.OddTiming.byTurns : Int → Nat → Prop :=
+fun x T =>
+  ∀ (t : Nat),
+    T ≤ t →
+      (Earlier.run (Earlier.Diagonal.atX x) t).read (Earlier.Diagonal.atX x) =
+        (Earlier.run (Earlier.Diagonal.atX x) (t + 104)).read (Earlier.Diagonal.atX x)
+def Earlier.OddTiming.turns : Int → Nat → Nat → Prop :=
+fun n T P =>
+  ∀ (t : Nat),
+    T ≤ t →
+      (Earlier.run (Earlier.Diagonal.atX n) t).read (Earlier.Diagonal.atX n) =
+        (Earlier.run (Earlier.Diagonal.atX n) (t + P)).read (Earlier.Diagonal.atX n)
+def Earlier.OddTiming.polynomial : Int → Int :=
+fun x =>
+  if 0 < x then if x % 4 = 3 then 16 * (x * x) + 2023 * x + 94114 else 16 * (x * x) + 1983 * x + 86764
+  else if x % 4 = 1 then 16 * (x * x) - 456 * x + 85973 else 16 * (x * x) + 34 * x + 33575
+def Earlier.OddTiming.inRange : Int → Prop :=
+fun x => 57 ≤ x ∨ x % 4 = 1 ∧ x ≤ -255 ∨ x % 4 = 3 ∧ x ≤ -85
+Earlier.OddSetup.finite (i : Nat) : i < 214 → Earlier.OddSetup.Escapes (-253 + 2 * ↑i)
+Earlier.OddSetup.bridge (b : Earlier.OddSetup.Branch) (m : Nat) (hm : m < Earlier.OddSetup.limit b) :
+  Earlier.OddSetup.Escapes (Earlier.OddSetup.xAt b m)
+Earlier.OddSetup.progression (b : Earlier.OddSetup.Branch) (m : Nat) :
+  Earlier.OddSetup.Escapes (Earlier.OddSetup.xAt b m)
+Earlier.OddSetup.odd_escape (x : Int) (hx : x % 2 = 1) : Earlier.OddSetup.Escapes x
+Earlier.OddSetup.coverage (x : Int) :
+  (∀ (p : Earlier.Pt), ∃ t, (Earlier.run (Earlier.Diagonal.atX x) t).p = p) ↔
+    x % 2 = 0 ∧ (12 ≤ x ∨ -24 ≤ x ∧ x ≤ -14 ∨ x = 4)
+Earlier.OddTiming.progression_exact (b : Earlier.OddSetup.Branch) (m : Nat) :
+  Earlier.OddTiming.Exact (Earlier.OddSetup.xAt b m) (Earlier.OddTiming.prediction b m) (Earlier.OddPatch.drift b)
+Earlier.OddTiming.formulas (m : Nat) :
+  Earlier.OddTiming.prediction Earlier.OddSetup.Branch.neA m = 938139 + 30492 * ↑m + 256 * (↑m * ↑m) ∧
+    Earlier.OddTiming.prediction Earlier.OddSetup.Branch.neB m = 939019 + 30588 * ↑m + 256 * (↑m * ↑m) ∧
+      Earlier.OddTiming.prediction Earlier.OddSetup.Branch.swA m = 1242653 + 34464 * ↑m + 256 * (↑m * ↑m) ∧
+        Earlier.OddTiming.prediction Earlier.OddSetup.Branch.swB m = 1081621 + 32760 * ↑m + 256 * (↑m * ↑m)
+Earlier.OddTiming.ranges (x : Int) (hx : x % 2 = 1) :
+  ((Earlier.OddTiming.answer x).fst = Earlier.OddTiming.polynomial x ↔ Earlier.OddTiming.inRange x) ∧
+    (Earlier.OddTiming.inRange x → (Earlier.OddTiming.answer x).snd = Earlier.OddTiming.expectedDrift x)
+Earlier.OddTiming.solve (x : Int) (hx : x % 2 = 1) :
+  Earlier.OddTiming.Exact x (Earlier.OddTiming.answer x).fst (Earlier.OddTiming.answer x).snd ∧
+    21599 ≤ (Earlier.OddTiming.answer x).fst ∧ ((Earlier.OddTiming.answer x).fst = 21599 ↔ x = -27)
+Earlier.FullDiagonal.fastest (x : Int) (e : ¬Earlier.FullDiagonal.covers x) :
+  20480 ≤ Earlier.FullDiagonal.first x ∧ (Earlier.FullDiagonal.first x = 20480 ↔ x = -38)
+Earlier.FullDiagonal.periods (x : Int) (T P : Nat) (hp : 0 < P) :
+  Earlier.OddTiming.turns x T P ↔ ¬Earlier.FullDiagonal.covers x ∧ Earlier.FullDiagonal.first x ≤ ↑T ∧ 104 ∣ P
+Earlier.FullDiagonal.full (x : Int) :
+  Earlier.OddSetup.Combined x ∧
+    (¬Earlier.FullDiagonal.covers x →
+        Earlier.OddTiming.Exact x (Earlier.FullDiagonal.first x) (Earlier.FullDiagonal.direction x) ∧
+          20480 ≤ Earlier.FullDiagonal.first x ∧ (Earlier.FullDiagonal.first x = 20480 ↔ x = -38)) ∧
+      ∀ (T P : Nat),
+        0 < P →
+          (Earlier.OddTiming.turns x T P ↔ ¬Earlier.FullDiagonal.covers x ∧ Earlier.FullDiagonal.first x ≤ ↑T ∧ 104 ∣ P)
+Earlier.FullDiagonal.alternate (x : Int) (h : 12 ≤ x) :
+  Earlier.FullDiagonal.covers x ↔ ¬Earlier.FullDiagonal.covers (x + 1)
+'Earlier.OddSetup.finite' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.bridge' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.firstContact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddPatch.sound' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.progression' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.odd_escape' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.coverage' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddSetup.complete' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddTiming.progression_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddTiming.formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Earlier.OddTiming.ranges' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.OddTiming.solve' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.FullDiagonal.fastest' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.FullDiagonal.periods' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.FullDiagonal.full' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Earlier.FullDiagonal.alternate' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS. Exact escape times, periods and formula ranges.

@@ -1,0 +1,16 @@
+Matched exceptions.txt
+Matched joins.txt
+Matched summary.txt
+Replayed 128 joins in 128 < radius <= 192
+Replayed 128 joins in 192 < radius <= 256
+Replayed 128 joins in 256 < radius <= 320
+Replayed 128 joins in 320 < radius <= 384
+Replayed 128 joins in 384 < radius <= 448
+Replayed 128 joins in 448 < radius <= 512
+Replayed 128 joins in 512 < radius <= 576
+Replayed 128 joins in 576 < radius <= 640
+PASS. All 1024 additions still miss exactly (-3,3) and (-2,9).
+Through 640 highways 1639680 same omissions 1270
+From radius 129 only, mask totals [691370, 0, 448, 75013, 0, 339, 56384, 750334] moves 221331847168
+Through certificate, both holes 866676 including old square
+After contact, radius 129 outward, origin 807057 all three targets 750334

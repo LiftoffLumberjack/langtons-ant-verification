@@ -1,0 +1,2 @@
+first read 1031196049, translation begins 1041846222, delay 10650173, pose (-8043,123) north
+PASS. Preceding pose fails, followed by permanent period-104 translation (-2,-2).

@@ -1,0 +1,13 @@
+Checked 388 network indices and 24933 ray anchors.
+(-3, 3) Never encountered. Both holes persist.
+(652, 0) Proved highway by East.cpp.
+(1000000000, 0) Proved highway by Axis.cpp.
+(-1000000004, 0) Proved highway by Axis.cpp.
+(50000, 50000) Proved highway by diagonal strip certificates.
+(3999, -8028) First contact 1031196049, family 124, L=1000, H=1001. Proved southwest highway by Half.cpp. Translation starts 10650173 moves after contact at (-8043,123), facing north.
+(-4028, 2012) First contact 259249756, family 35, L=500, H=501. Proved highway by Triangle, base (128,129), strides (4,4).
+(-4028, -1988) First contact 259281756, family 43, L=500, H=501. Proved highway by Triangle, base (128,129), strides (4,4).
+(-2033, -4036) First contact 260603949, family 115, L=503, H=500. Proved highway by Split, base (131,132), strides (4,8).
+(4021, 2007) First contact 259410822, family 76, L=501, H=500. Proved highway by Network, base (149,148), strides (16,16).
+(-641, 622) First contact 6495741, residual ray (row 3, fixed 0, copy 1, offset 11). Proved highway by separate direct replay. -641 622 first_read 6495741 block_start 6767000 block_end 6767104 displacement 2 -2 permanent highway
+(-641, 623) First contact 6495742, residual ray (row 3, fixed 0, copy 1, offset 12). Unresolved by these tests.

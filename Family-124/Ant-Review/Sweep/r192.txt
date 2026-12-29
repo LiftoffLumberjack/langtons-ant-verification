@@ -1,0 +1,10 @@
+annulus (128,192] trials 82048 unchanged 128 baseline-reads 631156
+mask 0: 33557
+mask 1: 0
+mask 2: 56
+mask 3: 3977
+mask 4: 0
+mask 5: 41
+mask 6: 2568
+mask 7: 41849
+highways 82048 unresolved 0 moves 5704254464 max 1038336 at (-192,-189)

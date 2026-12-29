@@ -1,0 +1,7 @@
+k=0 initial=13 boards=1 adjacent pairs=0 cutoff=0
+k=1 initial=16 boards=2 adjacent pairs=1 cutoff=51525
+k=10 initial=43 boards=1024 adjacent pairs=1023 cutoff=75837
+k=50 initial=163 boards=32 adjacent pairs=31 cutoff=138285
+k=100 initial=313 boards=32 adjacent pairs=31 cutoff=190157
+k=300 initial=913 boards=32 adjacent pairs=31 cutoff=355677
+PASS. 1123 boards and the reference, 400000 moves each.

@@ -1,0 +1,70 @@
+Manifest and Lean source scan passed.
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Thirteen/Core
+Checking Thirteen/Data
+Checking Thirteen/Tiles
+Using trusted cached strips with matching source. This is a partial dependency rebuild.
+Checking Thirteen/Checked
+Checking Thirteen/Original
+Checking Model
+Checking Window
+Checking Forever
+Checking Region
+Checking Family
+Checking Timing
+Checking Count
+Checking Residue
+Checking Information
+Checking Result
+Checking Composition
+Checking Consequences
+Checking Population
+Checking Slots
+Checking PairClock
+Checking Catalogue
+Checking Triangle
+Checking Independent
+Checking Audit
+'Ant.correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Ready.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.local_or_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.switch_owner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.combined_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.combined_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.combined_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.independent_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.read_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.outside_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.combined_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.combined_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.never_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.black_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.exact_residual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.place_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.apart_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.plan_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.decode_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.pair_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.words_unique' depends on axioms: [propext, Quot.sound]
+'Sync.Multi.catalogue_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.common_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.catalogue_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.sharp_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.level_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.size_and_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.different_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.permanent_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.independent_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.independent_detours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Multi.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 42 axiom reports.

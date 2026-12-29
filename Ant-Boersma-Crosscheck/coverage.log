@@ -1,0 +1,12 @@
+Return family 2935 ray 1 anchor -419 -413
+Return family 3361 ray 2 anchor -417 414
+Return family 6601 ray 5 anchor -8 -419
+Return family 6602 ray 7 anchor -8 -418
+Return family 9880 ray 3 anchor 408 -417
+Return family 9895 ray 4 anchor 410 408
+Return family 10754 ray 8 anchor 413 -2
+Return family 11572 ray 6 anchor 414 -2
+Families 22354 by type 5789 7763 8802
+First-read laps confirmed 22354. Near eligible 2683030, ray exceptions 1617 plus 7 individual
+Finite cells 10607617. Outside family union 690903, max radius 816. Large corner residues 294912. Infinite lines 18424. Max period 2496, extra comparisons 16320
+Tails 46413 on 8400 rows. All terms in families 46380. Period one 43095. Infinite classes 53260, singletons 6836 of which near-only 73. Largest k0 18, period 15. Distinct families used 8311

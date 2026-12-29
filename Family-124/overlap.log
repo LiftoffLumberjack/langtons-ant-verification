@@ -1,0 +1,8 @@
+zero intersections in all 199464 ray pairs, including 69768 open-row pairs
+one-based special row after header, first member outside B(640), stride [(529, (642, -2, 4, 0)), (532, (641, -2, 4, 0)), (1064, (642, 640, 4, 4)), (3236, (-643, -637, -4, -4)), (4325, (632, -641, 4, -4)), (6506, (-641, 638, -4, 4)), (8150, (-8, -643, 0, -4)), (8153, (-8, -642, 0, -4))]
+radius 128 new 237 old 235 all reached exceptions 244 incl invisible 246
+radius 552 new 1085 old 1083 all reached exceptions 1092 incl invisible 1094
+radius 640 new 1261 old 1259 all reached exceptions 1268 incl invisible 1270
+through radius 640 highway receipts 1639680 same holes 1270
+time 300000 eligible 73274 max radius 140 matches 257 outside B(552) []
+time 5000000 eligible 1242579 max radius 562 matches 1099 outside B(552) [(-559, -553), (-555, -549), (-553, 550), (-8, -555), (-8, -554), (544, -553), (548, -557)]

@@ -1,0 +1,27 @@
+--- Half.cpp
++++ Half124.cpp
+@@ -40,7 +40,7 @@
+  ant.run(6076);
+  for(int n=0;n<=M;n++){
+   assert(ant.p==I(14+4*n,-14-4*n)&&ant.h==0);
+-  if(n>=289&&(n&1))lap[n]=ant.get();
++  if(n>=271&&(n&1))lap[n]=ant.get();
+   else if(n%20==0)ant.get();
+   ant.run(2840+512*n);
+  }
+@@ -282,12 +282,12 @@
+  fflush(stdout);
+ }
+ int main(){
+- setup(491);
++ setup(473);
+  row=11;m=10;lo=144;B=85;
+  r[0]=r[1]=4;dc[0]=4;dc[1]=0;w[0]=w[1]=8;
+  puts("lo hi onset addedL addedH x y heading stop tie");
+- for(int k:{145,147}){
+-  hi=k;
++ for(int k:{127,129}){
++  hi=k; B=(k==127 ? 55 : 60);
+   n0=lo+hi;c0=lo;
+   assert(travel());
+   assert(q0==I(4*lo-1,-4*n0-24));

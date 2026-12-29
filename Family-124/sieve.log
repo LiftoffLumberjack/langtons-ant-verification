@@ -1,0 +1,12 @@
+Ray status [(('main', 'empty'), 243), (('main', 'finite'), 55), (('main', 'finite points'), 17607), (('main', 'infinite'), 7043), (('main', 'slope'), Fraction(26457, 16)), (('special', 'finite points'), 0), (('special', 'infinite'), 1380), (('special', 'slope'), Fraction(8029, 32))]
+Unbounded progressions by index period [(4, 23271), (8, 9856), (12, 3696), (16, 3296), (120, 6495)]
+Coefficient 60943/32 finite terms 17607 last finite radius 1289
+R, remaining locations, known exceptions outside 640, total non-highway upper bound
+640 0 0 1270
+1024 522599 768 524637
+2048 2409648 2816 2413734
+4096 6309593 6912 6317775
+10000 17553576 18720 17573566
+100000 188955764 198720 189155754
+1000000 1902977639 1998720 1904977629
+1000000000 1904467258889 1999998720 1906467258879

@@ -1,0 +1,12 @@
+Highways 381014 hash of sorted integer rows without header 28cee3603c6b944593d4e23455f249f4e27814ca7b126190eceb8a6df44dbecb
+first_open 8721 all certified. Drift counts [((-2, -2), 2615), ((-2, 2), 2088), ((2, -2), 2546), ((2, 2), 1472)]
+finite 17607 all certified. Drift counts [((-2, -2), 3975), ((-2, 2), 4529), ((2, -2), 6504), ((2, 2), 2599)]
+first_infinite 46614 all certified. Drift counts [((-2, -2), 13671), ((-2, 2), 13414), ((2, -2), 11936), ((2, 2), 7593)]
+annulus 344192 all certified. Drift counts [((-2, -2), 107202), ((-2, 2), 52412), ((2, -2), 112032), ((2, 2), 72546)]
+Finite-only rows 55 points 3204
+Unbounded rows 8423 progressions 46614 removed terms 87319 including finite terms 104926
+Smallest remaining radius and first example (705, [609, 20, 136, 705, 0, 16, 4])
+B(704) totals including B(640) receipts 1983872 highways, 1398 exceptions, 1985270 eligible sites
+Largest delay to a certificate (not earliest onset) (4772864, (1105, 1113), 19951470, -2, 2)
+Total moves after contact 94517137408
+Second implementation agrees on all 11870 placements, including first read, certificate time and drift

@@ -1,0 +1,49 @@
+Manifest and Lean source scan passed.
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Thirteen/Core
+Checking Thirteen/Data
+Checking Thirteen/Tiles
+Using trusted cached strips with matching source. This is a partial dependency rebuild.
+Checking Thirteen/Checked
+Checking Thirteen/Original
+Checking Model
+Checking Window
+Checking Forever
+Checking Region
+Checking Family
+Checking Timing
+Checking Count
+Checking Residue
+Checking Information
+Checking Result
+Checking Audit
+'Ant.correctness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Ready.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.visit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.sharp_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.Ready.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.last_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.scar_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.distinct_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.never_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.fits_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.entrance_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.family_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.pairwise_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.exact_turn_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.no_global_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.fixed_time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sync.example_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 29 axiom reports.

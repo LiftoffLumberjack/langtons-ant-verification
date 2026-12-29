@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven moves apart · Langton’s ant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#182f32;font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 4vw 45px}header,footer,.row,.key,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between;padding:12px 0;border-bottom:1px solid #c5ccc4}.label,header,footer{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px;color:#526766}
+h1,h2{font:normal clamp(38px,5vw,64px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:22px 0 12px}h2{font-size:31px;margin:0 0 8px}p{margin:0 0 15px}.intro{max-width:840px;color:#425456;font-size:17px}
+.panel{background:#12353b;color:#f4f5ec;margin-top:22px;border-radius:15px;padding:22px 24px}.panel .label{color:#aecacc}.row{justify-content:space-between}
+output,b,.value{font-variant-numeric:tabular-nums}#time{font:normal 31px/1.2 ui-monospace,monospace;letter-spacing:-.04em}
+button{cursor:pointer;padding:9px 14px;border-radius:7px;border:1px solid #557278;color:#fff;background:#20444b;font-size:14px;line-height:1.1;font-family:inherit;font-weight:600}button:hover{background:#315c61}button:disabled{opacity:.45}button:focus-visible,input:focus-visible{outline:3px solid #f6b852;outline-offset:3px}#play{background:#a2e7ce;color:#102f33;border-color:transparent;min-width:72px}
+input[type=range]{width:100%;margin:18px 0 5px;cursor:pointer;accent-color:#9be0ca}#ticks{display:flex;justify-content:space-between;font-size:12px;color:#cde1e2}#ticks span{width:33%}#ticks span:nth-child(2){text-align:center;color:#a2e7ce}#ticks span:last-child{text-align:right}
+#caption{font-size:15px;margin:20px 0 0;min-height:2.8em;max-width:885px}
+#boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0}
+article{background:#fffefa;padding:15px;border:1px solid #d3dbd5;border-radius:11px}h3{font-size:17px;line-height:1.1;margin:0;font-weight:600}article .coords,.pos{font:12px/1.6 ui-monospace,monospace;color:#43595b}.coords{margin:7px 0}.pos{font-size:13px;margin:8px 0}.grid{display:block;width:100%}
+.turn{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.turn span{text-align:center;font:500 14px/2 ui-monospace,monospace;color:#566466;background:#f0f0ed;border-radius:4px}.turn .past{background:#d5e2dd;color:#172e33}.turn .active{background:var(--accent);color:white}.dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:6px;background:var(--accent)}
+.key{gap:10px 20px;font-size:13px;color:#405657}.key i{display:inline-block;width:12px;height:12px;vertical-align:middle;border:1px solid #b4c0bc;background:white;margin-right:6px}.key .dark{background:#18383d}.key .diff{border:2px solid #d87828}.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid #c4cdc5;padding-top:25px;margin:26px 0 10px}
+.explain p,details{font-size:15px;color:#354b4e}details{padding:12px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:12px}footer{margin-top:18px;border-top:1px solid #c5ccc4;border-bottom:0;letter-spacing:.07em;font-size:10px}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin:10px 0}.value{font:normal 26px/1.6 ui-monospace,monospace;color:#14674f}.size label{font-size:14px}#n{font:16px ui-monospace,monospace;color:#113937;width:95px;padding:6px 10px;border-radius:6px;border:1px solid #b7c4bd;background:#fffefa}
+@media(max-width:790px){main{padding:14px 4vw 25px}#boards{gap:5px}article{padding:8px 5px}.turn{gap:1px}.turn span{font-size:12px}.coords{min-height:4em}article .coords,.pos{font-size:10px}.explain{grid-template-columns:1fr;gap:14px}.panel{padding:14px}h3{font-size:14px}.controls{gap:5px}button{padding:10px}.intro{font-size:15px}}
+@media(max-width:540px){#boards{grid-template-columns:repeat(3,1fr)}.coords{display:none}article{padding:10px 3px}h3{font-size:11px;text-align:center}.pos{min-height:3em;text-align:center;font-size:10px}.turn span{font-size:10px}.dot{display:none}.grid{margin-top:12px}.controls{width:100%}.controls button{flex:auto;font-size:12px;padding:9px 5px}#ticks{font-size:10px}#caption{min-height:5em}.key{font-size:12px;gap:6px 12px}}
+</style>
+<main>
+<header><span>Langton’s ant &nbsp; / &nbsp; Full coverage</span><span>28 December 2026</span></header>
+<h1>Seven moves apart</h1>
+<p class="intro">Two different 16-square boards send the ant on short detours. After seven moves each, the ants return to the original path at the original time. From then on, even a perfect recording of their movements cannot tell the three starts apart.</p>
+<section class="panel">
+<div class="row"><div><div class="label">Moves completed</div><output id="time"></output></div>
+<div class="controls"><button id="prev" aria-label="Step back one move">−1</button><button id="play">Play</button><button id="next" aria-label="Step forward one move">+1</button><button id="jump">Reunion</button><button id="reset">Reset</button></div></div>
+<input id="scrub" type="range" aria-label="Moves after 126,525" min="0" max="16" value="0">
+<div id="ticks"><span>126,525 · split</span><span>126,533 · reunion</span><span>126,541</span></div>
+<div id="caption" aria-live="polite"></div>
+</section>
+<section id="boards"></section>
+<div class="key"><span><i class="dark"></i>Black</span><span><i></i>White</span><span><i class="diff"></i>Different from reference</span><span>Arrow shows current heading</span><span>R / L shows each turn</span></div>
+<div class="explain">
+<section><h2>Why forever?</h2><p>At move 126,533, all three ants face west at (33, 84). Each altered board differs from the reference on only three squares. The reference’s exact visit schedule shows that it has already read those squares for the last time.</p><p>Every future read therefore finds the same color. The ants turn together, flip the same square and keep walking together. All three walks cover the entire infinite plane. The different colors left behind survive forever.</p></section>
+<section class="size"><h2>How many can agree?</h2><p>Choose a level to see the number of distinct 16-square boards in this construction and the first move from which all of their remaining turns match.</p>
+<label>Level n &nbsp;<input id="n" type="number" value="21" min="0" max="100000" step="1"></label>
+<div class="stats"><div><div class="label">Boards</div><div id="count" class="value"></div></div><div><div class="label">First common cutoff</div><div id="cut" class="value"></div></div></div>
+<div id="box" style="font-size:13px"></div></section></div>
+<details><summary>Starting squares, formulas and verification</summary>
+<p>Start at the origin facing north. Turn right on white or left on black, flip the current color and move one step forward. Coordinates increase east and north. The display shows columns 30 through 37, rows 81 through 87. The program simulates from the beginning, with the additions present at time zero.</p>
+<p id="seeds"></p><p>The general construction uses i,j ≥ 0 with i+j ≤ n, and two choices each for e and r, both 0 or 1. Put x = 24 + 4i + 2e + r and y = 52 + 4i + 4j + 2e. Add (x,y), (x,y+1), (x+1,y+1). The two examples use i = 2, j = 6 and e = 0. The reference board is excluded from the count.</p>
+<p>The count is 2(n+1)(n+2). The cutoff is 55,209 + 7,592n + 256n². These formulas are proved for this construction. The proof does not claim a largest possible collection. No single fixed cutoff works for infinitely many different covering boards.</p>
+<p>Lean 4.37.1 verifies the unbounded results in the accompanying source package. This viewer illustrates a finite example. The two altered boards remain distinguishable if the observer can examine the colors outside the path.</p></details>
+<footer><span>Payden Miller · OpenAI Codex</span><span>Local research demonstration · Independent review pending</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),num=v=>v.toLocaleString('en-US');
+const seed=[[-3,-2],[-4,-2],[-5,-1],[-3,1],[-9,-6],[-8,-7],[-7,-8],[-6,-7],[-6,-6],[4,1],[-4,8],[2,9],[-2,8]];
+const extra=[[],[[32,84],[32,85],[33,85]],[[33,84],[33,85],[34,85]]];
+const first=126525, colors=['#246e65','#ad5035','#505aa2'], labels=['Reference','Board A','Board B'], dirs=['North','East','South','West'];
+function simulate(add){
+ let cells=new Set([...seed,...add].map(String)),x=0,y=0,d=0,hist=[];
+ for(let t=0;t<=first+16;t++){
+  const key=x+','+y,b=cells.has(key);
+  if(t>=first)hist.push({x,y,d,b,cells:new Set(cells)});
+  if(b)cells.delete(key);else cells.add(key);
+  d=(d+(b?3:1))%4;
+  x+=[0,1,0,-1][d];y+=[1,0,-1,0][d];
+ }
+ return hist;
+}
+const hist=extra.map(simulate);
+const coord=arr=>arr.map(p=>'('+p.join(',')+')').join(' ');
+el('seeds').textContent='Reference: '+coord(seed)+'. Board A adds '+coord(extra[1])+'. Board B adds '+coord(extra[2])+'.';
+el('boards').innerHTML=labels.map((name,i)=>'<article style="--accent:'+colors[i]+'"><h3><span class="dot"></span>'+name+'</h3><div class="coords">'+(i?coord(extra[i]):'13 initial black squares')+'</div><div id="grid'+i+'"></div><div class="pos" id="pos'+i+'"></div><div class="turn" id="bits'+i+'"></div></article>').join('');
+function grid(i,k){
+ const s=hist[i][k],base=hist[0][k],rects=[];
+ const point=(x,y)=>[27+(x-30)*34,19+(87-y)*34];
+ for(let x=30;x<=37;x++)for(let y=81;y<=87;y++){
+  const [u,v]=point(x,y),key=x+','+y,black=s.cells.has(key),diff=black!==base.cells.has(key);
+  rects.push('<rect x="'+u+'" y="'+v+'" width="34" height="34" fill="'+(black?'#18383d':'#fcfdf9')+'" stroke="#d7e0da"/>');
+  if(diff)rects.push('<rect x="'+(u+2)+'" y="'+(v+2)+'" width="30" height="30" fill="none" stroke="#d87828" stroke-width="2.6"/>');
+  if(x===30)rects.push('<text x="12" y="'+(v+22)+'">'+y+'</text>');
+  if(y===81)rects.push('<text x="'+(u+17)+'" y="275">'+x+'</text>');
+ }
+ const [u,v]=point(s.x,s.y);
+ const path=hist[i].slice(0,k+1).map(p=>point(p.x,p.y).map(z=>z+17).join(',')).join(' ');
+ const track='<polyline points="'+path+'" stroke="'+colors[i]+'" fill="none" stroke-width="4.5" opacity=".83" stroke-linejoin="round" stroke-linecap="round"/>';
+ const head='<g transform="translate('+(u+17)+','+(v+17)+') rotate('+(90*s.d)+')"><circle r="12.3" stroke="#fff" stroke-width="1.8" fill="'+colors[i]+'"/><path fill="#fff" d="M0 -9 L7 6 L0 3 L-7 6 Z"/></g>';
+ return '<svg class="grid" viewBox="0 0 302 280" font-family="monospace" font-size="12" fill="#52676b" text-anchor="middle" role="img" aria-label="'+labels[i]+', '+s.x+', '+s.y+', '+dirs[s.d]+'">'+rects.join('')+track+head+'</svg>';
+}
+let k=0,timer=null;
+function update(step){
+ k=Math.max(0,Math.min(16,step));el('time').textContent=num(first+k);el('scrub').value=k;
+ el('prev').disabled=k===0;el('next').disabled=k===16;
+ for(let i=0;i<3;i++){
+  const s=hist[i][k];el('grid'+i).innerHTML=grid(i,k);
+  el('pos'+i).textContent='('+s.x+', '+s.y+') · '+dirs[s.d];
+  el('bits'+i).innerHTML=hist[i].slice(0,8).map((p,j)=>'<span class="'+(j<k?'past':j===k?'active':'')+'">'+(p.b?'L':'R')+'</span>').join('');
+ }
+ el('caption').textContent=k===0?'All three ants face west. Board B has a black square under its ant, so its next turn will be left. The other two turn right.':k===1?'Board A now reaches its first changed square, one move after Board B. Each detour lasts exactly seven moves.':k<7?'The ants are following different routes. Orange outlines show where each board differs from the reference right now.':k===7?'Board B has rejoined the reference. Board A is one move away and is still facing the opposite direction.':k===8?'All three are at (33, 84), facing west. From this moment on, their paths and turns agree forever, with no time adjustment.':'Their colors still differ on the orange squares. No ant will ever step on those squares again.';
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Play'}
+function seek(n){stop();update(n)}
+el('play').onclick=()=>{if(timer){stop();return}if(k===16)update(0);el('play').textContent='Pause';timer=setInterval(()=>{update(k+1);if(k===16)stop()},800)};
+el('scrub').oninput=e=>seek(+e.target.value);el('prev').onclick=()=>seek(k-1);el('next').onclick=()=>seek(k+1);el('reset').onclick=()=>seek(0);el('jump').onclick=()=>seek(8);
+function compute(){
+ const n=el('n').valueAsNumber,good=Number.isInteger(n)&&n>=0&&n<=100000;
+ el('count').textContent=good?num(2*(n+1)*(n+2)):'—';
+ el('cut').textContent=good?num(55209+7592*n+256*n*n):'—';
+ el('box').textContent=good?'All starting marks lie within '+num(55+4*n)+' squares of the origin along each axis.':'Choose a whole number from 0 through 100,000.';
+}
+el('n').oninput=compute;compute();update(0);
+</script>
+</html>

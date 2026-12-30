@@ -1,0 +1,18 @@
+PASS file checksums
+PASS 1421 direct cases, 109 representatives and 21 extra walks
+PASS 109 strip records with 2518 contact boards and 12 pair records
+Reproduced exceptions.txt
+Reproduced first-reads.txt
+PASS first read and recurrence bounds for the entire domain
+Compiling and running Finite
+PASS 1551 direct checks
+Reproduced Finite.csv
+Compiling and running Strips
+PASS 2 grids, 58 fixed L, 49 fixed H
+Reproduced Strips.csv
+Compiling and running Pairs
+Reproduced Pairs.csv
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Reproduced lean-audit.txt
+PASS 8 Lean reports for the conditional results
+PASS

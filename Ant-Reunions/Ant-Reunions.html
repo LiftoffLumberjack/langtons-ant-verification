@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When two ants meet · Family 124</title>
+<style>
+:root{--paper:#f5f4ee;--card:#fffefa;--ink:#172d34;--muted:#50686e;--line:#d7dfdb;--a:#13609c;--b:#bd4528;--gold:#ffda72;--ring:#906611}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px 32px}
+header,.row,.legend,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:20px;align-items:flex-end}
+h1{font:normal clamp(2rem,4.2vw,3.25rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:4px 0 0}
+h2{font-size:1.12rem;margin:0;letter-spacing:-.02em}
+p{margin:0}
+small,.label{font-size:.75rem;font-weight:650;color:var(--muted)}
+.label{letter-spacing:.12em;text-transform:uppercase}
+select,button,input{font:inherit;cursor:pointer;color:inherit}
+button,select{border:1px solid #aebdba;border-radius:8px;background:var(--card);min-height:40px;padding:6px 12px;font-weight:600}
+select{font-size:15px;max-width:100%;margin-top:4px;width:100%}
+label:first-child{display:block}
+button:hover{border-color:var(--ink);background:#e9f0ed}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #0475aa;outline-offset:2px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:18px}
+section{background:var(--card);padding:20px 22px;border:1px solid var(--line);border-radius:15px;min-width:0}
+.legend{font-size:.84rem;color:var(--muted);justify-content:flex-start;gap:16px;flex-wrap:wrap}
+.a{color:var(--a)}.b{color:var(--b)}
+svg{display:block;width:100%;height:clamp(350px,47vh,455px);margin:6px auto;overflow:visible}
+#board text{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;fill:#465e64}
+#board .marker{cursor:pointer}
+#board .marker:hover circle,#board .marker:focus-visible circle{stroke-width:2.8}
+.dot{display:inline-block;width:.83em;height:.83em;border:1px solid currentColor;background:var(--gold);border-radius:100%;vertical-align:baseline}
+#status{border-radius:20px;padding:4px 11px;font-size:14px;font-weight:650;background:#e7eeed}
+#status.yes{background:var(--gold)}
+.stats{font-size:.9rem;border-top:1px solid var(--line);margin-top:10px;padding-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats b{display:block}
+.stats span{display:block;font-size:.95rem;margin:3px auto}
+.stats small{font-size:.77rem;font-weight:500}
+#clock{font:normal clamp(1.55rem,3vw,2.1rem)/1.3 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+#offset{font-weight:700;font-size:1.28rem}
+.timing{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:15px}
+input[type=range]{width:100%;margin:8px 0;accent-color:var(--ink);height:24px}
+.toolbar{gap:8px}
+.toolbar button{min-width:48px;flex:1;white-space:nowrap}
+#nextHit{background:var(--ink);color:white;border-color:var(--ink);flex:1.75}
+#nextHit:hover{background:#34505a}
+#cells{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin:14px 0}
+#cells button{font-size:13px;padding:0;font-weight:450;min-height:0;height:clamp(29px,3.9vh,38px);border-radius:5px;border:1px solid transparent;background:#edf1ee;min-width:0}
+#cells button.hit{font-weight:750;background:var(--gold);border-color:#dbb34e}
+#cells button:hover{border-color:var(--ink)}
+#cells button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--card);outline:2px solid var(--ink);outline-offset:0;background:var(--ink);color:white;font-weight:700}
+#cells button.hit[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#count{white-space:nowrap;font-size:.9rem;font-weight:700}
+.note{font-size:.9rem;color:var(--muted)}
+#detail{margin-top:12px;border-left:3px solid #d8a93e;padding-left:12px;color:var(--ink);font-size:.95rem}
+footer{padding:15px 4px 0;max-width:102ch;color:var(--muted);font-size:.87rem}
+@media(max-width:830px){
+main{max-width:595px;padding:18px 14px}
+header{display:block;margin-bottom:12px}
+header label{display:block;margin-top:12px}
+.cards{grid-template-columns:minmax(0,1fr);gap:12px}
+section{padding:15px}
+svg{height:clamp(290px,43vh,390px)}
+#cells button{height:34px}
+}
+@media(max-width:445px){
+main{padding:14px 9px}
+section{padding:13px 10px}
+.legend{font-size:.76rem;gap:10px}
+.stats span{font-size:.83rem}.stats small{font-size:.69rem}
+#cells{gap:3px}
+#cells button{font-size:11px;height:30px}
+.toolbar button{font-size:.88rem;padding:5px 6px}
+h2{font-size:1rem}
+#status{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><p class="label">Langton’s ant &nbsp; / &nbsp; Family 124</p><h1>When two ants meet</h1></div>
+<label><span class="label">Choose a pair</span>
+<select id="pair">
+<option>14 meetings · A reaches the highway first</option>
+<option>14 meetings · B reaches the highway first</option>
+<option>2 meetings · Different rows</option>
+<option>1 meeting · Same row</option>
+<option>9 meetings · Same row</option>
+</select></label>
+</header>
+<div class="cards">
+<section aria-labelledby="boardTitle">
+<div class="row"><h2 id="boardTitle">Two paths on one grid</h2><span id="status">Exact meeting</span></div>
+<svg id="board" role="group" aria-label="North is up. Arrows give each ant’s heading. Gold circles mark all meeting sites in the period." viewBox="0 0 420 410"></svg>
+<div class="legend"><b class="a">A &nbsp; Solid</b><b class="b">B &nbsp; Dashed</b><span><i class="dot"></i> Meeting site</span></div>
+<div class="stats">
+<div><b class="a" id="aName"></b><span id="aPose"></span><small id="aStart"></small></div>
+<div><b class="b" id="bName"></b><span id="bPose"></span><small id="bStart"></small></div>
+</div>
+</section>
+<section aria-labelledby="timeTitle">
+<div class="timing">
+<div class="row"><div><p class="label">Completed moves</p><div id="clock"></div></div>
+<div><p class="label">Offset</p><div id="offset"></div></div></div>
+<input id="slider" type="range" aria-label="Offset from the later highway onset" min="0" max="103" value="8">
+<div class="toolbar">
+<button id="prev" aria-label="One move earlier">−1 move</button>
+<button id="next" aria-label="One move later">+1 move</button>
+<button id="nextHit">Next meeting →</button>
+</div>
+</div>
+<div class="row"><h2 id="timeTitle">One highway period</h2><span id="count"></span></div>
+<p class="note">Choose any offset. Gold marks every exact meeting.</p>
+<div id="cells" role="group" aria-label="104 consecutive offsets"></div>
+<p class="note">Offset 0 is the later highway onset. Each meeting requires the same square and heading at the same time.</p>
+<p id="detail"></p>
+<div id="speech" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-live="polite"></div>
+</section>
+</div>
+<footer><strong>Reading the grid.</strong> A and B label the boards by (L, H). Boards on the same row have equal L + H. The arrows show incoming headings before the next turn. The lines trace the full period, so they may overlap even when the ants are apart. Every 104 moves, both paths shift two squares west and two south. All five examples use the original highway onset records and the same 104 incoming headings.</footer>
+</main>
+<script>
+'use strict';
+// Each entry gives L, H, completed moves at highway onset, x and y.
+// Replayed from the unrotated witnesses and extension formulas in examples.py.
+const word = 'WNWSWSWSESWNENWNWSWNESENESWNWSWSWNESESENWSWNESESWSWNESENWSWSWNESESWNENWSESESWNENENWNENWSESWSESWNENWNENEN';
+const data = [
+ [[30,33185,282655751305,-11,-132898],[33194,21,282655751309,-11,-132898]],
+ [[38,33365,285863226833,-11,-133650],[33382,21,285863226829,-11,-133650]],
+ [[86,103,10582653,-11,-794],[166,21,10582477,-11,-786]],
+ [[34,51,2583805,-11,-378],[58,27,2583689,-11,-378]],
+ [[50,39,2787093,-11,-394],[62,27,2787081,-11,-394]]
+];
+const notes = [
+ 'A reaches the highway four moves before B. This pair attains the maximum of 14 meetings, including two visits to the same south-facing pose at offsets 37 and 41.',
+ 'B reaches the highway four moves before A. The 14 meeting offsets stay the same as in the first example. Each meeting lies 752 squares farther south.',
+ 'The two values of L + H are 189 and 187. The ants meet on consecutive moves, turn south together and then separate. This is the only pair on different rows with recurring meetings.',
+ 'A single east-facing meeting occurs at offset 72. Both paths have the same highway shape, with B ahead by 116 moves.',
+ 'B reaches the highway 12 moves earlier. The first five meetings are consecutive, from offset 14 through offset 18.'
+];
+const $ = id => document.getElementById(id);
+const comma = t => t.toLocaleString('en-US');
+const signed = t => String(t).replace('-','−');
+const names = {N:'North',E:'East',S:'South',W:'West'};
+const moves = {N:[0,1],E:[1,0],S:[0,-1],W:[-1,0]};
+const poseText = ([x,y,d]) => '('+signed(x)+', '+signed(y)+') '+names[d];
+function trace([l,h,a,x,y], start){
+  const points=[];
+  for(let t=a;t<start+104;t++){
+    if(t>=start) points.push([x,y,word[(t-a)%104]]);
+    const [dx,dy]=moves[word[(t+1-a)%104]];
+    x+=dx; y+=dy;
+  }
+  return points;
+}
+function replay(pair){
+  const start=Math.max(pair[0][2],pair[1][2]);
+  const [a,b]=pair.map(p=>trace(p,start));
+  const hits=[];
+  a.forEach((p,i)=>{ if(p.every((v,j)=>v===b[i][j])) hits.push(i); });
+  return {start,a,b,hits};
+}
+let run, offset, layer, cells;
+function grid(){
+  const {a,b,hits}=run, all=a.concat(b);
+  const xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
+  const left=Math.min(...xs)-1,top=Math.max(...ys)+1;
+  const nx=Math.max(...xs)-left+2,ny=top-Math.min(...ys)+2;
+  const side=Math.min(333/nx,365/ny);
+  const x0=68+(333-side*nx)/2, y0=9+(365-side*ny)/2;
+  const x=x=>x0+(x-left+0.5)*side, y=y=>y0+(top-y+0.5)*side;
+  const pt=([u,v])=>x(u)+','+y(v);
+  let s='<rect x="'+x0+'" y="'+y0+'" width="'+side*nx+'" height="'+side*ny+'" fill="#f8faf7"/>';
+  for(let i=0;i<=nx;i++){
+    const px=x0+i*side;
+    s+='<path stroke="#d8e0df" d="M'+px+' '+y0+'v'+side*ny+'"/>';
+    if(i<nx)s+='<text font-size="11" text-anchor="middle" x="'+x(left+i)+'" y="'+(y0+ny*side+18)+'">'+signed(left+i)+'</text>';
+  }
+  for(let i=0;i<=ny;i++){
+    const py=y0+i*side;
+    s+='<path stroke="#d8e0df" d="M'+x0+' '+py+'h'+side*nx+'"/>';
+    if(i<ny)s+='<text font-size="12" text-anchor="end" x="'+(x0-8)+'" y="'+(y(top-i)+4)+'">'+signed(top-i)+'</text>';
+  }
+  s+='<polyline fill="none" stroke="#13609c" opacity=".47" stroke-width="4" stroke-linejoin="round" points="'+a.map(pt).join(' ')+'"/>';
+  s+='<polyline fill="none" stroke="#bd4528" stroke-dasharray="4 4" stroke-width="2.8" stroke-linejoin="round" points="'+b.map(pt).join(' ')+'"/>';
+  const sites=new Map();
+  for(const h of hits){
+    const p=pt(a[h]);
+    if(!sites.has(p))sites.set(p,[]);
+    sites.get(p).push(h);
+  }
+  for(const [p,idx] of sites){
+    const label='Meeting '+(idx.length>1?'offsets ':'offset ')+idx.join(', ');
+    s+='<g class="marker" tabindex="0" role="button" aria-label="'+label+'" data-hits="'+idx+'" transform="translate('+p+')"><title>'+label+'</title><circle r="'+side*.24+'" fill="#ffda72" stroke="#906611" stroke-width="1.3"/></g>';
+  }
+  $('board').innerHTML=s+'<g id="arrows" pointer-events="none"></g>';
+  for(const marker of $('board').querySelectorAll('.marker')){
+    const idx=marker.dataset.hits.split(',').map(Number);
+    const select=()=>show(idx.find(h=>h>offset)??idx[0]);
+    marker.onclick=select;
+    marker.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}};
+  }
+  layer=(p,q,hit)=>{
+    const angle=d=>'NESW'.indexOf(d)*90;
+    const sameCell=p[0]===q[0] && p[1]===q[1];
+    const arrow=(point,color,small=false)=>'<g transform="translate('+pt(point)+') rotate('+angle(point[2])+') scale('+side*(small?.58:1)+')"><path d="M0 -.46 L.35 .32 L0 .18 L-.35 .32 Z" fill="'+color+'" stroke="white" stroke-width=".065" stroke-linejoin="round"/></g>';
+    $('arrows').innerHTML=hit?'<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="'+side*.53+'" fill="#ffda72" stroke="#172d34" stroke-width="1.5"/>'+arrow(p,'#172d34'):arrow(p,'#13609c',sameCell)+arrow(q,'#bd4528',sameCell);
+  };
+}
+function show(i){
+  offset=i;
+  const {start,a,b,hits}=run;
+  const p=a[i],q=b[i],hit=hits.includes(i);
+  $('clock').textContent=comma(start+i);
+  $('offset').textContent=i;
+  $('slider').value=i;
+  $('aPose').textContent=poseText(p);
+  $('bPose').textContent=poseText(q);
+  $('status').textContent=hit?'Exact meeting':p[0]===q[0]&&p[1]===q[1]?'Headings differ':'Apart';
+  $('status').className=hit?'yes':'';
+  $('speech').textContent='Offset '+i+'. '+$('status').textContent+'. A '+poseText(p)+'. B '+poseText(q);
+  $('prev').disabled=i===0;
+  $('next').disabled=i===103;
+  $('nextHit').textContent=hits.some(h=>h>i)?'Next meeting →':'First meeting ↶';
+  cells.forEach((cell,j)=>cell.setAttribute('aria-pressed',String(i===j)));
+  layer(p,q,hit);
+}
+function choose(index){
+  const pair=data[index];
+  run=replay(pair);
+  const {start,hits}=run;
+  pair.forEach(([l,h,a],i)=>{
+    const key=i?'b':'a';
+    $(key+'Name').textContent=key.toUpperCase()+'  ('+l+', '+h+')';
+    $(key+'Start').textContent='Onset '+comma(a);
+  });
+  $('detail').textContent=notes[index];
+  $('count').textContent=hits.length+' of 104';
+  $('cells').replaceChildren();
+  cells=Array.from({length:104},(_,i)=>{
+    const button=document.createElement('button');
+    button.textContent=i;
+    const label='Offset '+i+' · '+comma(start+i)+' moves'+(hits.includes(i)?' · exact meeting':'');
+    button.title=label;
+    button.setAttribute('aria-label',label);
+    if(hits.includes(i))button.className='hit';
+    button.onclick=()=>show(i);
+    $('cells').appendChild(button);
+    return button;
+  });
+  grid();
+  show(hits[0]);
+}
+$('pair').onchange=e=>choose(e.target.selectedIndex);
+$('slider').oninput=e=>show(+e.target.value);
+$('prev').onclick=()=>show(Math.max(0,offset-1));
+$('next').onclick=()=>show(Math.min(103,offset+1));
+$('nextHit').onclick=()=>show(run.hits.find(h=>h>offset)??run.hits[0]);
+choose($('pair').selectedIndex);
+</script>
+</body>
+</html>

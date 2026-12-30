@@ -1,0 +1,102 @@
+1. Clean Lean build
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Exterior.lean
+'Gap.all_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tables.lean
+Checking Mixed.lean
+'Family124.interior_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family124.mixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family124.sharp_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family124.sharp_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Interior.lean
+'Reunion.interior_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.mixed_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.mixed_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Neighbors.lean
+'Neighborhood.finite_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Progressions.lean
+'Neighborhood.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cross.lean
+'Reunion.finite_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.sw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Geometry.lean
+'ReunionGeometry.bounds_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReunionGeometry.same_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Semantics.lean
+'ReunionGeometry.count_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Divergence.lean
+'ReunionGeometry.different_drifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Meetings.lean
+'Reunion.ext_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.int_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.mixed_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spectrum.lean
+'Reunion.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.only_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.all_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.all_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.exception_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge.lean
+'Reunion.eventual_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reunion.unique_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+2. Earlier finite ant checks and reconstruction of the input records
+PASS. 989 witnesses, 473 overlaps, 13 constant-anchor progressions, 7 infinite classes.
+First permanent match for (14,15) and (18,11): 554106, 466650, -15, -143, S
+Keys: -2,-2,0,-787 -2,-2,0,-779 Class sizes: 34 34
+First permanent match (clock1,clock2,x,y,heading): none
+PASS  1,499 records and 34,684 equal-key pairs. Smallest two gaps [(284, (82, 15), (82, 17)), (684, (10, 125), (114, 19))]
+PASS  Every tail from index 16 exceeds every box clock by at least 3,460.
+PASS  15 candidate tail pairs. Global directional lower bound 65923/3
+PASS  Reconstructed the Lean tables and checked the classifier coefficients.
+PASS  32 archived progressions, two mixed lines and five exceptional boards.
+Gap -4 at (30, 33185) (33194, 21) clocks 282655750638 282655750642 pose (-13, -132891, 'S')
+Gap 4 at (38, 33365) (33382, 21) clocks 285863226166 285863226162 pose (-13, -133643, 'S')
+3. Geometry and arithmetic cross-checks
+Distinct progressions {'equal drift': 137, 'vertical range': 47, 'possible difference': 7, 'close clocks': 4}
+Ray pair i,j (1-based), s, U,V,W,A,T for Uk+Vl=W and G2-G1=A+Tk
+(3, 25, 1120, 3, -1, 0, 28102, -1120)
+(7, 17, -2976, 1, -1, 1, -56132, 1984)
+(14, 25, 1120, 3, -1, 2, 29562, -1120)
+(22, 25, 1120, 3, -1, 1, 28902, -1120)
+(24, 26, 5349, 1, -2, 2, 127744, -7132)
+(24, 31, 5349, 1, -2, 1, 127744, -7132)
+(27, 28, -1863, 1, -2, 7, -50752, 1242)
+Pairs inside both bounds and (delta p, delta b, delta G)
+((34, 19), (14, 41), (1, -7, -342))
+((6, 53), (54, 5), (0, 8, -136))
+((66, 21), (26, 63), (0, -4, -84))
+((82, 15), (82, 17), (0, 0, -284))
+((10, 317), (14, 313), (1, -7, 102))
+((10, 319), (14, 315), (1, -7, 442))
+((10, 321), (14, 317), (1, -7, -218))
+PASS. All seven miss. No distinct exterior pair has recurrent pose agreement.
+PASS  Four 104-letter words. Geometric maximum apart from identity is 17.
+Frequencies by positive lag congruent to 4 modulo 8 [(4, 14), (12, 9), (20, 3), (28, 2), (44, 2), (60, 2), (68, 3), (76, 3), (84, 3), (92, 8), (100, 4), (108, 2), (116, 1), (124, 4), (132, 3), (140, 2), (244, 1), (252, 2)]
+Mixed finite comparisons [((34, 51), (58, 27), 0, 116, 1), ((38, 47), (58, 27), 0, -444, 0), ((50, 39), (62, 27), 0, 12, 9)]
+Mixed off-row comparisons [((30, 151), (158, 21), 8, -224, 0), ((58, 127), (162, 21), 8, -24, 0), ((86, 103), (166, 21), 8, 176, 2), ((90, 99), (166, 21), 8, -384, 0), ((114, 79), (170, 21), 8, 376, 0), ((118, 75), (170, 21), 8, -184, 0), ((146, 51), (174, 21), 8, 16, 0)]
+PASS  All 36 signed lags, mixed rows and exact spectrum.
+PASS  All ten viewer input records compared with the unrotated onset formulas.
+4. Onset examples and six direct simulations
+(86, 103) onset (10582653, -11, -794) W
+(166, 21) onset (10582477, -11, -786) W
+start 10582653 matches [(20, (-15, -794, 'E')), (21, (-15, -795, 'S'))]
+(30, 33185) onset (282655751305, -11, -132898) W
+(33194, 21) onset (282655751309, -11, -132898) W
+start 282655751309 matches [(8, (-13, -132900, 'E')), (17, (-15, -132899, 'S')), (23, (-14, -132898, 'N')), (31, (-16, -132900, 'S')), (37, (-15, -132901, 'S')), (41, (-15, -132901, 'S')), (49, (-15, -132903, 'S')), (53, (-15, -132903, 'S')), (59, (-16, -132904, 'S')), (64, (-15, -132904, 'E')), (68, (-15, -132904, 'E')), (74, (-14, -132905, 'E')), (84, (-13, -132902, 'E')), (92, (-13, -132904, 'E'))]
+(38, 33365) onset (285863226833, -11, -133650) W
+(33382, 21) onset (285863226829, -11, -133650) W
+start 285863226833 matches [(8, (-13, -133652, 'E')), (17, (-15, -133651, 'S')), (23, (-14, -133650, 'N')), (31, (-16, -133652, 'S')), (37, (-15, -133653, 'S')), (41, (-15, -133653, 'S')), (49, (-15, -133655, 'S')), (53, (-15, -133655, 'S')), (59, (-16, -133656, 'S')), (64, (-15, -133656, 'E')), (68, (-15, -133656, 'E')), (74, (-14, -133657, 'E')), (84, (-13, -133654, 'E')), (92, (-13, -133656, 'E'))]
+(34, 51) onset (2583805, -11, -378) W
+(58, 27) onset (2583689, -11, -378) W
+start 2583805 matches [(72, (-15, -384, 'E'))]
+(50, 39) onset (2787093, -11, -394) W
+(62, 27) onset (2787081, -11, -394) W
+start 2787093 matches [(14, (-14, -395, 'W')), (15, (-14, -394, 'N')), (16, (-15, -394, 'W')), (17, (-15, -395, 'S')), (18, (-16, -395, 'W')), (58, (-16, -399, 'W')), (59, (-16, -400, 'S')), (80, (-13, -400, 'E')), (88, (-13, -398, 'E'))]
+5. Interactive example checks
+0 282655751309 8, 17, 23, 31, 37, 41, 49, 53, 59, 64, 68, 74, 84, 92 [ -13, -132900, 'E' ]
+1 285863226833 8, 17, 23, 31, 37, 41, 49, 53, 59, 64, 68, 74, 84, 92 [ -13, -133652, 'E' ]
+2 10582653 20, 21 [ -15, -794, 'E' ]
+3 2583805 72 [ -15, -384, 'E' ]
+4 2787093 14, 15, 16, 17, 18, 58, 59, 80, 88 [ -14, -395, 'W' ]
+PASS. Sharp maximum 14. Spectrum 0, 1, 2, 3, 4, 8, 9, 14.

@@ -1,0 +1,63 @@
+Ant-667, 29 December 2026. Local replay results.
+The two earlier proof replays and the new checks ran as separate processes.
+
+Earlier threshold proof, python3 -B replay.py
+PASS 109 positive certificates with 2518 boards and 1421 direct cases plus 33 extras
+PASS 987 exterior simulations, 32 rays over 21 lines, 473 matching overlaps
+PASS sharp minimum exterior error of 92 moves only at L=66, H=27
+Reproduced exceptions.txt
+Reproduced first-reads.txt
+Reproduced templates.txt
+PASS uniform first contact and support bounds
+Reproduced stress.csv
+Reproduced boundary.txt
+Compiling and running Exterior
+Reproduced Exterior.csv
+Compiling and running Finite
+PASS 1454 direct checks
+Reproduced Finite.csv
+Compiling and running Strips
+PASS 2 grids, 58 fixed L, 49 fixed H
+Reproduced Strips.csv
+Compiling and running Outside
+Reproduced Outside.csv
+PASS
+
+Earlier interior proof, python3 -B replay.py --lean
+PASS file checksums
+PASS 1421 direct cases, 109 representatives and 21 extra walks
+PASS 109 strip records with 2518 contact boards and 12 pair records
+Reproduced exceptions.txt
+Reproduced first-reads.txt
+PASS first read and recurrence bounds for the entire domain
+Compiling and running Finite
+PASS 1551 direct checks
+Reproduced Finite.csv
+Compiling and running Strips
+PASS 2 grids, 58 fixed L, 49 fixed H
+Reproduced Strips.csv
+Compiling and running Pairs
+Reproduced Pairs.csv
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Reproduced lean-audit.txt
+PASS 8 Lean reports for the conditional results
+PASS
+
+New proof, records() followed by fresh() and formal()
+PASS 15 starts, 37 overlaps, 772 matching poses plus the disagreement on every target example
+PASS all 133 finite southwest cases and all 4 southwest rays, including 5 exceptional boards
+PASS 115 positive pairs, 15 boundary controls, examples and lag construction
+Compiling and running Exterior
+Reproduced Rays667.csv
+Compiling and running Outside
+Reproduced Finite667.csv
+Compiling and running Other
+Reproduced Other.csv
+Compiling and running PairCheck
+Reproduced PairCheck.csv
+Reproduced lean-audit667.txt
+Reproduced index-audit.txt
+
+Viewer logic and additional simulations, node viewer-check.cjs
+PASS 3552 viewer frames and non-sequential jumps (drawing calls stubbed)
+PASS direct simulation from zero of all 18 exceptional pairings, including all 7 cross-row pairs

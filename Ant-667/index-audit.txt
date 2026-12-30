@@ -1,0 +1,4 @@
+'HighwayIndex.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighwayIndex.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighwayIndex.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HighwayIndex.uniqueRow' depends on axioms: [propext, Classical.choice, Quot.sound]

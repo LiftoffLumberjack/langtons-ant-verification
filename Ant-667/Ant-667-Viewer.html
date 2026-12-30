@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One move apart · Langton’s ant</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#152d31;margin:0;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:900px;margin:auto;padding:clamp(14px,3vw,32px)}
+header{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:#526a69}
+h1{font:500 clamp(32px,5vw,50px)/1.04 Georgia,serif;margin:10px 0 8px;letter-spacing:-.035em}
+p{margin:6px 0 14px}select,button{background:#fffefa;color:inherit;border:1px solid #b1bdb6;font:inherit;border-radius:8px;padding:8px 12px;cursor:pointer}select{width:100%;font-weight:550;max-width:100%;font-size:clamp(12px,2.9vw,16px)}
+button:hover{border-color:#197367}button[aria-pressed=true]{background:#155e57;color:white;border-color:#155e57}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #629cac;outline-offset:3px}
+button:disabled{opacity:.4}button{font-size:14px;font-weight:580}
+nav,.step{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:13px 0 10px}
+.step{flex-wrap:nowrap}.step input{flex:1;min-width:0;accent-color:#155e57;cursor:pointer}.step button{font-size:19px;padding:2px 14px}
+.track{display:flex;justify-content:space-between;align-items:center;column-gap:10px;row-gap:4px;flex-wrap:wrap}
+#count{font-weight:700;color:#155e57}#gap{font-size:14px;color:#465f5f}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,2vw,18px);margin-top:10px}
+article{border:1px solid #d4dad2;border-radius:12px;background:#fffefa;padding:clamp(6px,2vw,16px)}
+h2,.clock{margin:0;font-size:clamp(13px,2.6vw,18px);font-weight:650}
+.clock{font-weight:450;font-size:clamp(11px,2.7vw,15px);color:#496060}
+canvas{display:block;width:100%;max-width:324px;aspect-ratio:1;margin:10px auto;background:white;border:1px solid #d9ddda}
+.pose,.turn{font-size:clamp(11px,2.55vw,15px);line-height:1.55;text-align:center}
+.pose{font-weight:650}.turn{color:#475e60}
+aside{border-left:3px solid #d28f38;padding:0 12px;margin:16px 0}aside strong{font-size:17px}aside p{margin:4px 0}
+footer{font-size:13px;color:#526262;border-top:1px solid #d3d9d1;padding-top:10px}
+@media(max-width:540px){button{font-size:12px;padding:7px 8px}main{padding:12px}p{font-size:14px}nav{gap:4px}#gap{font-size:12px}header{font-size:10px}}
+</style>
+</head>
+<body><main>
+<header>Langton’s ant &nbsp; / &nbsp; Family 124 &nbsp; / &nbsp; Payden Miller</header>
+<h1>The turn that joins two paths</h1>
+<p>Two ants reach the same square facing opposite ways. Step forward once to watch them leave together.</p>
+<select id="pair" aria-label="Choose a pair of starting boards">
+<option value="0">H = 27 · The 92-move discrepancy</option>
+<option value="1">H = 21 · The other 667-move family</option>
+<option value="2">Different rows · 59 meets 85</option>
+<option value="3">Same row · A four-move phase difference</option>
+</select>
+<nav aria-label="Jump to a moment">
+<button data-t="-2">Approach</button><button data-t="-1">Last difference</button><button data-t="0">Merger</button><button data-t="1">Next move</button><button id="milestone" data-t="667">Highway</button>
+</nav>
+<div class="track"><span id="count"></span><span id="gap"></span></div>
+<div class="step"><button id="back" aria-label="Previous move">−</button><input id="time" type="range" min="-12" max="875" value="-1" step="1" aria-label="Moves relative to merger"><button id="next" aria-label="Next move">+</button></div>
+<section aria-label="Ant positions and boards">
+<article><h2 id="label0"></h2><div id="clock0" class="clock"></div><canvas id="view0" width="640" height="640" aria-label="Interior board"></canvas><div class="pose" id="pose0"></div><div class="turn" id="turn0"></div></article>
+<article><h2 id="label1"></h2><div id="clock1" class="clock"></div><canvas id="view1" width="640" height="640" aria-label="Exterior board"></canvas><div class="pose" id="pose1"></div><div class="turn" id="turn1"></div></article>
+</section>
+<aside aria-live="polite"><strong id="headline"></strong><p id="story"></p></aside>
+<footer>The two grids show the same 15 × 15 region, with north up. Each arrow is the incoming heading before a read. Gold outlines the last square where headings differ. The simulator starts at move zero with all twelve marks. It shows a finite excerpt. The accompanying proof establishes permanence.</footer>
+<noscript>Enable JavaScript to run the two ant simulations.</noscript>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const cases=[
+ [[62,31,2998466,2999133],[66,27,2997998,2998665]],
+ [[30,49,2290766,2291433],[58,21,2489586,2490253]],
+ [[30,55,2584365,2584365],[22,37,1905365,1900505]],
+ [[30,31,1523233,1523229],[38,23,1558493,1558493]]
+];
+const lo=-12,hi=875,R=1000,W=2*R+1,DX=[0,1,0,-1],DY=[1,0,-1,0],heads=['North','East','South','West'];
+function index(x,y){if(Math.abs(x)>R || Math.abs(y)>R)throw Error('Grid limit');return (R+y)*W+x+R}
+function simulate([l,h,start,onset]){
+ const cells=new Uint8Array(W*W),trace=[];
+ for(const [x,y] of [[-3,-2],[-4,-2],[-5,-1],[-3,1],[-9,-6],[-8,-7],[-7,-8],[-6,-7],[-6,-6],[4,1],[0,6],[4*l-1,-4*(l+h)-24]])cells[index(x,y)]=1;
+ let x=0,y=0,d=0;
+ for(let t=0;t<=start+hi;t++){
+  const k=index(x,y),b=cells[k];
+  if(t>=start+lo)trace.push({x,y,d,b,k});
+  d=(d+(b?3:1))%4;cells[k]^=1;x+=DX[d];y+=DY[d];
+ }
+ let at=hi+1;
+ function jump(s){
+  while(at>s)cells[trace[--at-lo].k]^=1;
+  while(at<s)cells[trace[at++-lo].k]^=1;
+  const p=trace[s-lo];if(p.b!==cells[p.k])throw Error('Read mismatch');return p
+ }
+ return {trace,cells,jump,start,onset,l,h};
+}
+let walks,mark,current;
+function choose(i){
+ walks=cases[i].map(simulate);
+ mark=walks[0].trace[-1-lo];
+ const a=walks[1].trace[-1-lo];
+ if(mark.k!==a.k || mark.d===a.d || mark.b===a.b)throw Error('Missing disagreement');
+ for(let s=0;s<=hi;s++){
+  const [p,q]=walks.map(w=>w.trace[s-lo]);
+  if(p.k!==q.k || p.d!==q.d || p.b!==q.b || p.k===mark.k)throw Error('Trajectory mismatch');
+ }
+ const m=$('milestone');m.dataset.t=i<2?'667':'104';m.textContent=i<2?'Highway':'+104 moves';
+ for(let i=0;i<2;i++)$('label'+i).textContent=(i?'Exterior':'Interior')+' ('+walks[i].l+', '+walks[i].h+')';
+ const gap=walks[0].start-walks[1].start;
+ $('gap').textContent=(gap>0?'Interior':'Exterior')+' clock ahead by '+fmt(Math.abs(gap))+' moves';
+ render(-1)
+}
+function board(i,p,cx,cy){
+ const w=walks[i],c=$('view'+i).getContext('2d'),size=40;
+ c.fillStyle='#e4e7e3';c.fillRect(0,0,640,640);
+ for(let row=-7;row<=7;row++)for(let col=-7;col<=7;col++){
+  const k=index(cx+col,cy-row),x=320+col*size,y=320+row*size;
+  c.fillStyle=w.cells[k]?'#19343b':'#fffefa';c.fillRect(x-19,y-19,38,38);
+  if(k===mark.k){c.strokeStyle='#e99b32';c.lineWidth=5;c.strokeRect(x-18,y-18,36,36)}
+  if(k===p.k){
+   c.save();c.translate(x,y);c.rotate(p.d*Math.PI/2);
+   c.beginPath();c.moveTo(0,-15);c.lineTo(12,12);c.lineTo(0,6);c.lineTo(-12,12);c.closePath();
+   c.strokeStyle=p.b?'#fff':'#122a31';c.lineWidth=2;c.stroke();c.fillStyle=i?'#fb7b62':'#17bda3';c.fill();c.restore()
+  }
+ }
+ c.strokeStyle='#e4e7e3';c.lineWidth=20;c.strokeRect(10,10,620,620);
+ $('clock'+i).textContent='Move '+fmt(w.start+current);
+ $('pose'+i).textContent='('+p.x+', '+p.y+') · '+heads[p.d];
+ $('turn'+i).textContent=p.b?'Black · turns left':'White · turns right'
+}
+function render(s){
+ current=Math.min(hi,Math.max(lo,s));$('time').value=current;
+ const [p,q]=walks.map(w=>w.jump(current));
+ const cx=Math.round((p.x+q.x)/2),cy=Math.round((p.y+q.y)/2);
+ board(0,p,cx,cy);board(1,q,cx,cy);
+ $('count').textContent=current===0?'First permanent match':Math.abs(current)+' move'+(Math.abs(current)===1?'':'s')+(current<0?' before merger':' after merger');
+ $('time').setAttribute('aria-valuetext',$('count').textContent);
+ $('back').disabled=current===lo;$('next').disabled=current===hi;
+ for(const el of document.querySelectorAll('[data-t]'))el.setAttribute('aria-pressed',Number(el.dataset.t)===current);
+ const d=walks.map(w=>w.onset-w.start),base=d[0]===667;
+ let title,story;
+ if(current<-1){title='On approach';story='At two moves before the merger the ants occupy different cells. Their next steps take them to the same cell from opposite sides.'}
+ else if(current===-1){title='Same cell, opposite headings';story='One ant sees black and turns left. The other sees white and turns right. Both will leave in the same direction.'}
+ else if(current===0){title='The paths now agree forever';story='The gold square is left '+(walks[0].cells[mark.k]?'black':'white')+' on the interior board and '+(walks[1].cells[mark.k]?'black':'white')+' on the exterior board. A return would force different turns. '+(base?'Both highways begin in 667 moves.':(d[0]===0?'The interior highway starts now. The exterior has already traveled 4,860 highway moves.':'The exterior highway starts now. The interior started four moves ago.'))}
+ else if(base&&current<667){title='One shared path';story=(667-current)+' more move'+(current===666?'':'s')+' until the common 104-move highway begins. The differing cell will never be read again.'}
+ else{title=base&&current===667?'Both highways start now':'The same translating highway';story='After another 104 moves the ant has the same heading, two cells farther west and two farther south.'}
+ $('headline').textContent=title;$('story').textContent=story
+}
+$('pair').onchange=e=>choose(+e.target.value);
+$('time').oninput=e=>render(+e.target.value);
+$('next').onclick=()=>render(current+1);$('back').onclick=()=>render(current-1);
+for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>render(+b.dataset.t);
+choose(+$('pair').value);
+</script></body></html>

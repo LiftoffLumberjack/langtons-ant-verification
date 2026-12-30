@@ -1,0 +1,6 @@
+'Merger667.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merger667.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merger667.liftWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merger667.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merger667.uniqueLag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merger667.exact667' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,35 @@
+1. Replay of the published finite ant checks
+PASS. 989 witnesses, 473 overlaps, 13 constant-anchor progressions, 7 infinite classes.
+First permanent match for (14,15) and (18,11): 554106, 466650, -15, -143, S
+Keys: -2,2,1,-6 -2,2,1,-6 Class sizes: infinite infinite
+First permanent match (clock1,clock2,x,y,heading): 3196768, 3196484, -424, 420, N
+2. Independent normalization and exact Python checks
+PASS  1,499 records and 34,684 equal-key pairs. Smallest two gaps [(284, (82, 15), (82, 17)), (684, (10, 125), (114, 19))]
+PASS  Every tail from index 16 exceeds every box clock by at least 3,460.
+PASS  15 candidate tail pairs. Global directional lower bound 65923/3
+PASS  Reconstructed the Lean tables and checked the classifier coefficients.
+PASS  32 archived progressions, two mixed lines and five exceptional boards.
+Gap -4 at (30, 33185) (33194, 21) clocks 282655750638 282655750642 pose (-13, -132891, 'S')
+Gap 4 at (38, 33365) (33382, 21) clocks 285863226166 285863226162 pose (-13, -133643, 'S')
+3. Fresh Lean build
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking Mixed.lean
+'Family124.interior_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family124.mixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family124.sharp_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family124.sharp_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exterior.lean
+'Gap.all_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tables.lean
+Checking Ordered.lean
+Checking Result.lean
+'Gap.verifiedRays' does not depend on any axioms
+'Gap.verifiedBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.exterior_sharp' depends on axioms: [propext]
+'Gap.exterior_sharp_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.exterior_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.no_sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.only_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.realize_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. The clock formulas exclude zero and give the sharp gap of four.

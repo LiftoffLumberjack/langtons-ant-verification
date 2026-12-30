@@ -1,0 +1,32 @@
+0 17 · First pair 17 617n false -10n Meetings without merging
+1 17 · Second pair 17 11999n false -88n Meetings without merging
+2 17 · Third pair 17 7863n false 28n Meetings without merging
+3 17 · Fourth pair 17 4796n false -10n Meetings without merging
+4 17 · Fifth pair 17 2472n false -180n Meetings without merging
+5 17 · Sixth pair 17 8345n false -10n Meetings without merging
+6 17 · Seventh pair 17 9837n false -28n Meetings without merging
+7 104 · Synchronized 104 5332n true 0n Synchronized
+8 14 · Different paths 14 1011n false 12n Meetings without merging
+9 7 · Short example 7 2778n false -106n Meetings without merging
+10 Same route · On a ray 104 104012107n true 0n Synchronized
+11 Reverse block · R72 0 208073229n true -208000000n One route, two clocks
+12 Never read 104 9977n true 0n Synchronized
+13 Different drifts 0 9978n false 7882n Different highway directions
+14 Same starting square 104 603n true 0n Identical boards
+15 Shared route · Lag of 100 4 12274n true -100n One route, two clocks
+16 104 · Two-member class at k = 1,000,000 104 104012675n true 0n Synchronized
+17 1 · Separate paths 1 481n false -36n Meetings without merging
+18 2 · Separate paths 2 2372n false -176n Meetings without merging
+19 3 · Separate paths 3 1035n false -246n Meetings without merging
+20 4 · Separate paths 4 1285n false -46n Meetings without merging
+21 5 · Separate paths 5 1408n false -156n Meetings without merging
+22 6 · Separate paths 6 1198n false -42n Meetings without merging
+23 8 · Separate paths 8 4278n false -152n Meetings without merging
+24 9 · Separate paths 9 6606n false -18n Meetings without merging
+25 10 · Separate paths 10 6606n false -110n Meetings without merging
+26 11 · Separate paths 11 9978n false -106n Meetings without merging
+27 12 · Separate paths 12 9636n false -32n Meetings without merging
+28 13 · Separate paths 13 4834n false -96n Meetings without merging
+29 15 · Separate paths 15 4446n false -2n Meetings without merging
+30 16 · Separate paths 16 10255n false -14n Meetings without merging
+Verified rare.csv pairs 159

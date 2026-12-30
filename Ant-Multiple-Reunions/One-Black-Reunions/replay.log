@@ -1,0 +1,12 @@
+Verified the 22 extensions, including the reverse block on R72.
+Verified 1,816 individual records, 22 progressions, the blank trace and all four words.
+All positive pairs classified. 37868 disjoint rows.
+Nonmerging pairs with 5 or more matches 159
+Exact 17-match pairs [(-25, -3, 6, -7), (-10, 9, -5, 17), (-6, 1, 11, 4), (-1, 4, 4, 10), (2, 4, 3, 1), (9, -7, 17, -11), (13, -2, 27, -16)]
+Column totals [877, 10, 4, 35774, 1200, 3]
+All four Lean words and 4 x 1,169 displacement multiplicities agree.
+Checked the spectrum and its realization within the first 1,376 cells.
+Extra prefix members of infinite synchronized classes {'U': 9, 'R13': 35, 'R14': 17, 'R27': 16, 'R28': 5, 'R60': 10, 'R61': 5, 'R70': 14, 'R75': 11, 'R89': 22}
+Finite class sizes before adding the infinite sequences of singles and doubles {1: 1403, 2: 48, 3: 11, 4: 6, 5: 4, 7: 2, 8: 2, 12: 2, 21: 1, 22: 1}
+Two touched starts synchronize permanently at time 3,153. The 17-match example agrees.
+All Python proof checks passed.

@@ -1,0 +1,3 @@
+All 2,256 newly found terminal records plus the blank trajectory agree.
+Direct equal-pose comparison agrees for 2543640 unordered pairs, including 59383 positive pairs.
+Finite C++ and Python cross-check passed.

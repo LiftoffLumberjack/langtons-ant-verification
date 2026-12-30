@@ -1,0 +1,41 @@
+Replaying the bundled one-square certificate
+Verified the 22 extensions, including the reverse block on R72.
+Verified 1,816 individual records, 22 progressions, the blank trace and all four words.
+All positive pairs classified. 37868 disjoint rows.
+Nonmerging pairs with 5 or more matches 159
+Exact 17-match pairs [(-25, -3, 6, -7), (-10, 9, -5, 17), (-6, 1, 11, 4), (-1, 4, 4, 10), (2, 4, 3, 1), (9, -7, 17, -11), (13, -2, 27, -16)]
+Column totals [877, 10, 4, 35774, 1200, 3]
+All four Lean words and 4 x 1,169 displacement multiplicities agree.
+Checked the spectrum and its realization within the first 1,376 cells.
+Extra prefix members of infinite synchronized classes {'U': 9, 'R13': 35, 'R14': 17, 'R27': 16, 'R28': 5, 'R60': 10, 'R61': 5, 'R70': 14, 'R75': 11, 'R89': 22}
+Finite class sizes before adding the infinite sequences of singles and doubles {1: 1403, 2: 48, 3: 11, 4: 6, 5: 4, 7: 2, 8: 2, 12: 2, 21: 1, 22: 1}
+Two touched starts synchronize permanently at time 3,153. The 17-match example agrees.
+All Python proof checks passed.
+891 nonmerging rules project to 849 active labels and 885 edges. No collapsed label in a triangle.
+Triple counts by simultaneous frequency {0: 46, 1: 7, 2: 2}
+Unique quartet in rank order [802, 803, 804, 805] [(4, 8), (16, -2), (9, -7), (17, -11)]
+Quadruple pair frequencies [1, 1, 1, 2, 17, 4]
+Distinct seeds in the triangles 83 checked from move zero to 13609
+Smallest centered box radii for all triangles and simultaneous triples 27 23
+The quartet splits at 525, has one last joint pose at 590 and last shares a position at 1,863.
+Recurring triples
+[633, 634, 635] [2, 1, 1, 4, -3, 3] [1035, 1, '1095']
+[661, 662, 663] [2, -4, 6, 7, 10, 11] [2057, 1, '2082']
+[673, 674, 676] [0, 10, 7, 12, -12, 11] [7241, 1, '7340']
+[735, 738, 739] [-12, 6, 1, 1, -8, 1] [9767, 1, '9792']
+[737, 738, 739] [-7, 18, 1, 1, -8, 1] [9767, 2, '9802 9803']
+[801, 810, 812] [1, 12, 13, -6, 23, -11] [5880, 1, '5955']
+[802, 804, 805] [4, 8, 9, -7, 17, -11] [8345, 1, '8380']
+[803, 804, 805] [16, -2, 9, -7, 17, -11] [8345, 1, '8413']
+[808, 810, 812] [19, 1, 13, -6, 23, -11] [5880, 2, '5971 5972']
+Core has 1490 different synchronized tails and 3318 edges.
+No triangle of distinct tails extends beyond the core.
+Counts for 3 through 11 distinct tails [(3, 13943), (4, 43874), (5, 82668), (6, 92130), (7, 61864), (8, 25523), (9, 6454), (10, 936), (11, 61)]
+Joint frequencies by size [(3, [0, 1, 2, 3, 4, 5]), (4, [0, 1, 2]), (5, [0, 1]), (6, [0, 1]), (7, [0]), (8, [0]), (9, [0]), (10, [0]), (11, [0])]
+Maximal sizes for pairwise and simultaneous recurrence are 11 and 6.
+Cliques with six distinct tails and joint recurrence 11
+Population profiles reproduce the independent counts for pairs, triples and the quartet.
+Largest joint group sizes for F=1 through 17 [inf, inf, inf, inf, inf, inf, inf, inf, inf, 4, 6, 2, 4, inf, 3, 5, 2]
+Largest sizes for pairwise cliques using three or four distinct paths [7, 4]
+Classifier OK on all tail-table examples, mixed drifts, unread squares and very deep rays.
+All multiple-ant checks passed.

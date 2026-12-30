@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four ants, one last reunion · Langton’s ant</title>
+<style>
+*{box-sizing:border-box} :root{--paper:#f5f4ef;--ink:#152e34;--soft:#52686b;--slate:#294851;--line:#d2d9d4;--green:#006d63;--gold:#f1b757;--deep:#112f36;--body:#fffefa}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1120px;padding:26px 26px 38px;margin:auto}
+header{border-top:3px solid var(--ink);padding:13px 0 22px}
+.brand,.bar,.kicker,button,select{font-size:.89rem;font-weight:600}
+.brand,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kicker,.brand{font-size:.71rem;text-transform:uppercase;letter-spacing:.135em}
+.kicker{color:var(--green)}
+h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(2.35rem,5.4vw,4.1rem);line-height:1.07;letter-spacing:-.05em;margin:18px 0 10px}
+h2{font-size:1.6rem;line-height:1.18;letter-spacing:-.026em}
+header p{max-width:830px;color:#354f54;font-size:1.06rem}
+button,select{font-family:inherit;cursor:pointer;color:var(--ink);background:var(--body);border:1px solid #adbeb8;border-radius:7px;min-height:36px;padding:7px 11px}
+button:hover,select:hover{background:#edf5f0;border-color:var(--green)}
+:focus-visible{outline:3px solid #178ad2;outline-offset:3px}
+button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+label{font-weight:650}
+nav{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:16px}
+select{max-width:100%;min-width:0;flex:1}
+.panels{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.card,.plot{background:var(--body);border:1px solid var(--line);border-radius:15px;padding:21px;min-width:0}
+.plot{background:var(--deep);color:#f7fcf7;border-color:var(--deep);display:flex;flex-direction:column}
+.plot .kicker{color:#9fded1}.plot h2{font-size:2.2rem;line-height:1.24;margin-top:3px}
+.plot button{background:var(--slate);border:1px solid #779194;color:#fff;min-width:40px;font-size:1.21rem;padding:5px 10px}
+.plot button:hover{background:#496165}
+.plot .bar div:last-child{display:flex;gap:6px}
+svg{width:100%;display:block;flex:1;min-height:210px;max-height:335px}
+figcaption{color:#fff2cf;line-height:1.41;min-height:2.92em;font-size:1rem}
+.nums{font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:13px}
+.stat b{display:block;font:2.25rem/1 Georgia,serif;margin-bottom:6px}
+.stat{font-size:.8rem;color:var(--soft)}.stat b{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem;text-align:left}
+th{font-weight:500;color:var(--soft);font-size:.8rem}
+th,td{padding:6px 4px;border-bottom:1px solid #e7e9e5;white-space:nowrap}
+td:last-child,th:last-child{text-align:right}td:first-child{font-weight:700}
+#rows tr.hit{background:#d8f1e9;color:#075443}
+#rows tr.full{background:#ffe8b3;color:#48380e}
+#subtitle{margin:14px 0 4px}
+.note,footer,details{font-size:.88rem;color:var(--soft)}
+#explain{margin:10px 0 2px;font-size:.94rem}
+#jump,#early,#pairbuttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#early:empty,#jump:empty{display:none}
+#early button,#jump button,#pairbuttons button{font-size:.81rem;padding:5px 9px}
+section.card{margin:14px 0}
+#timeline{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px;margin:15px 0}
+#timeline button{position:relative;font-size:.74rem;border:0;padding:0;min-height:32px;background:#ecede9;color:#526166;font-weight:500}
+#timeline .n2{color:white;background:var(--green)}
+#timeline .n3{color:#493309;background:var(--gold);font-weight:700}
+#timeline button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:1px;z-index:1}
+#timeline button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:.81rem;font-weight:500}
+i.sw{display:inline-block;height:10px;width:10px;background:var(--green);border-radius:2px;margin-right:5px}i.sw.gold{background:var(--gold)}
+#windowtitle{margin:4px 0}#pairbuttons{max-height:143px;overflow:auto;padding:3px}
+#pairbuttons button{min-width:55px}
+#details{margin-top:8px;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--ink);font-weight:600;padding:6px 0}
+details p+p{margin-top:7px}
+footer{border-top:1px solid var(--line);margin-top:17px;padding-top:11px}
+[hidden]{display:none!important}
+@media(max-width:820px){
+main{max-width:660px;padding:18px 16px}.panels{grid-template-columns:minmax(0,1fr)}
+#timeline{grid-template-columns:repeat(13,minmax(0,1fr))}nav{gap:8px}select{flex-basis:100%}
+.card,.plot{padding:16px}.plot h2{font-size:1.9rem}.brand{font-size:.64rem}
+}
+@media(max-width:470px){main{padding:13px 10px}.card,.plot{padding:12px}
+th,td{font-size:.77rem;padding:5px 2px}#timeline{gap:3px}#timeline button{font-size:.68rem;min-height:26px}
+header p{font-size:.96rem} .brand span+span{display:none}.stat b{font-size:2rem} .stat{font-size:.75rem}}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><span>Langton’s ant &nbsp; / &nbsp; Multiple reunions</span><span>Payden Miller &nbsp; · &nbsp; 2026</span></div>
+<h1>Four ants, one last reunion</h1>
+<p>Each ant walks on its own board with a single black square. In the unique quartet below, all six pairs keep meeting forever. The last time all four share a square and face the same way is move <strong>590</strong>.</p>
+</header>
+<nav><label for="preset">Explore a group</label><select id="preset"></select><button id="reset">Show quartet</button></nav>
+<div class="panels">
+<figure class="plot">
+<div class="bar"><div><div class="kicker" id="where">In the highway period</div><h2 class="nums" id="time"></h2></div>
+<div><button id="prev" aria-label="Previous highlighted time">←</button><button id="next" aria-label="Next highlighted time">→</button></div></div>
+<svg viewBox="0 0 456 310" id="map" role="img" aria-label="Grid showing positions and headings"></svg>
+<figcaption id="caption" aria-live="polite"></figcaption>
+</figure>
+<div class="card">
+<div class="stats">
+<div class="stat"><b id="n"></b>Ants</div><div class="stat"><b id="routes"></b>Distinct routes</div><div class="stat"><b id="all"></b>All together / 104</div></div>
+<div class="kicker" id="subtitle">Same clock · separate boards</div>
+<table><thead><tr><th>Ant</th><th>Black square</th><th>Position</th><th>Heading</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="explain"></p>
+<div id="early"></div><div id="jump"></div>
+</div></div>
+<section class="card">
+<div class="bar"><div><div class="kicker">Repeating window</div><h2 id="windowtitle"></h2></div>
+<div class="legend"><span><i class="sw"></i>Two agree</span><span><i class="sw gold"></i>Three or more</span></div></div>
+<p class="note" id="windowdesc"></p>
+<div id="timeline"></div>
+<div class="bar"><strong id="pairtitle"></strong><span class="note">Choose a pair to see its meeting times.</span></div>
+<div id="pairbuttons"></div><p class="note nums" id="details"></p>
+</section>
+<details><summary>How to read the classification</summary>
+<p>All ants begin at the origin facing north. A match requires equal position and equal incoming heading after the same number of completed moves. A shared square with opposite headings is shown with separate arrows. The plot uses a common coordinate system, with east right and north up. Letters on the same arrow share the same pose.</p>
+<p>Each selector entry has a recurring match for every pair. Of 55 triples whose paths stay different under any fixed clock shift, 46 have no repeating group meeting, seven have one and two have two. The quartet is the only such group of four, and there is no larger one.</p>
+<p>The final three examples allow ants to follow the same route at different times. Each ant still has a distinct eventual equal-time trajectory. This permits up to eleven ants in a pairwise group, or six in a recurring joint meeting.</p>
+<p>Counts refer to the repeating part. Early agreements are separate. The four early snapshots were computed from the original turning rule. Each later block begins at the last highway onset among the selected ants. Arrows beside the move number cycle through group highlights and pair meetings.</p>
+</details>
+<footer>Payden Miller, independent researcher · Computation and presentation by OpenAI Codex. All 59 groups are embedded and work offline.</footer>
+</main><script>
+'use strict';
+const samples=__RECORDS__;
+const $=id=>document.getElementById(id);
+const letter=i=>String.fromCharCode(65+i);
+const names={N:'North',E:'East',S:'South',W:'West'};
+const num=x=>Number(x).toLocaleString('en-US').replace(/-/g,'−');
+const xy=z=>'('+num(z[0])+', '+num(z[1])+')';
+const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+const letters=g=>g.map(letter).join('');
+function byPose(row) {
+ const out=new Map();
+ row.forEach((p,i)=>{let k=p.join('/');if(!out.has(k))out.set(k,[]); out.get(k).push(i)});
+ return Array.from(out.values()).sort((u,v)=>v.length-u.length);
+}
+function pairs(s){
+ const result=[];
+ for(let i=0;i<s.c.length;i++)for(let j=i+1;j<s.c.length;j++){
+  const hits=[];
+  s.b.forEach((r,k)=>{if(eq(r[i],r[j]))hits.push(s.a+k)});
+  result.push({id:letter(i)+letter(j),hits});
+ }
+ return result;
+}
+let s,sel,now,groups,peak,steps,events,tiles,links,choices;
+function btn(parent,txt,fn){
+ const el=document.createElement('button');el.textContent=txt;el.onclick=fn;$(parent).appendChild(el);return el;
+}
+function draw(row,part){
+ const xs=row.map(z=>z[0]),ys=row.map(z=>z[1]);
+ let left=Math.min(...xs),right=Math.max(...xs),bottom=Math.min(...ys),top=Math.max(...ys);
+ let gap=Math.min(65,356/Math.max(1,right-left),210/Math.max(1,top-bottom));
+ let X=x=>228+(x-(left+right)/2)*gap,Y=y=>150-(y-(top+bottom)/2)*gap;
+ let svg='';
+ for(let i=left-14;i<=right+14;i++){let x=X(i);if(x<12||x>444)continue;svg+=`<path d="M${x} 13 V285" stroke="#37525a"/><text x="${x}" y="304">${num(i)}</text>`}
+ for(let i=bottom-14;i<=top+14;i++){let y=Y(i);if(y<22||y>269)continue;svg+=`<path d="M24 ${y} H448" stroke="#37525a"/><text x="14" y="${y+4}">${num(i)}</text>`}
+ let marks='';
+ for(let ids of part){
+  const [x,y,h]=row[ids[0]], angle={N:0,E:90,S:180,W:270}[h], onSame=part.filter(g=>row[g[0]][0]===x&&row[g[0]][1]===y);
+  const delta=onSame.length===1?0:(onSame.indexOf(ids)===0?-1:1)*Math.min(16,.24*gap);
+  const fill=ids.length>=3?'#ffca6d':ids.length===2?'#6ce1c6':'#f6f4ed';
+  const size=Math.min(1,gap/(onSame.length===1?48:62));
+  const tag=letters(ids);
+  marks+=`<g transform="translate(${X(x)+delta} ${Y(y)}) scale(${size})">
+    <title>${tag} · ${xy([x,y])} · ${names[h]}</title>
+    <circle r="14" fill="${fill}" stroke="#112f36" stroke-width="2"/>
+    <path transform="rotate(${angle})" d="M0 -9L7 7L0 3L-7 7Z" fill="#112f36"/>
+    <rect x="${-6-tag.length*4.35}" y="13" width="${12+tag.length*8.7}" height="18" rx="5" fill="#112f36"/>
+    <text y="27" font-size="14" font-weight="700" fill="${fill}">${tag}</text></g>`;
+ }
+ $('map').innerHTML=`<g text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#a4c4c5">${svg}${marks}</g>`;
+}
+
+function display(t){
+ now=t;
+ const early=now<s.a;
+ const row=early?s.early[t]:s.b[t-s.a], part=byPose(row);
+ $('time').textContent='Move '+num(t);
+ $('where').textContent=early?'Before all highways begin':'In the repeating window';
+ let agree=part.filter(ids=>ids.length>1);
+ let caption=agree.length?agree.map(ids=>letters(ids).split('').join(' + ')+' at '+xy(row[ids[0]])+' facing '+names[row[ids[0]][2]].toLowerCase()).join('  ·  ')+'.':'All poses differ at this move.';
+ if(early)caption=({524:'All four are still together. Ant A reads its black square and turns left. The others turn right.',525:'First split. A heads west while B, C and D head east.',590:'The last complete reunion. All four stand at (5, 1) facing south.',1863:'Last shared square. At (10, 1), A faces west and the other three face east.'})[t];
+ $('caption').textContent=caption;
+ $('rows').innerHTML=row.map((pos,i)=>{
+   let k=part.find(g=>g.includes(i)).length;
+   return `<tr class="${k>2?'full':k===2?'hit':''}"><td>${letter(i)}</td><td>${xy(s.c[i])}</td><td>${xy(pos)}</td><td>${names[pos[2]]}</td></tr>`;
+ }).join('');
+ draw(row,part);
+ for(let [move,b] of choices)b.setAttribute('aria-pressed',String(move===now));
+ tiles.forEach((b,i)=>b.setAttribute('aria-pressed',String(now===s.a+i)));
+}
+function detail(j,seek){
+ const p=links[j];
+ $('details').textContent=p.id+' agree at '+(p.hits.length===1?'move ':'moves ')+p.hits.map(num).join(', ')+'.';
+ steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+ if(seek)display(p.hits[0]);
+}
+function selectGroup(index){
+ sel=index;s=samples[index];$('preset').value=String(index);
+ groups=s.b.map(byPose);peak=groups.map(part=>part[0].length);
+ links=pairs(s);
+ $('n').textContent=s.c.length;$('routes').textContent=s.p;$('all').textContent=s.f;
+ $('explain').textContent=index===0?'A, B and D meet at move 8,380. At move 8,413, C takes A’s place. Both trios repeat every 104 moves.':s.tag==='Triple'?
+ (s.f?'These three paths stay distinct. All three meet '+(s.f===1?'once':'twice')+' in each repeating block.':'All three pairs meet forever, but their matching times never coincide in the repeating part.'):
+ 'These '+s.c.length+' trajectories remain distinct at equal times. Some share a route under a fixed time shift.';
+ $('windowtitle').textContent='Moves '+num(s.a)+'–'+num(s.a+103);
+ $('windowdesc').textContent='Pick an offset from move '+num(s.a)+'. Each period adds 104 moves and shifts all positions by '+xy(s.v)+'.';
+ choices=[];tiles=[];events=[];steps=[];
+ for(let name of ['jump','early','timeline','pairbuttons'])$(name).replaceChildren();
+ const add=(name,t,label)=>choices.push([t,btn(name,label,()=>display(t))]);
+ if(s.early)for(let t of Object.keys(s.early).map(Number)){
+   add('early',t,({524:'Before split',525:'Split',590:'Last reunion',1863:'Same square'})[t]+' · '+num(t));events.push(t);
+ }
+ let top=Math.max(...peak),focus=s.a+peak.indexOf(top),chosen=0;
+ groups.forEach((part,j)=>{
+   const t=s.a+j;
+   const tile=btn('timeline',j,()=>display(t));
+   tiles.push(tile);
+   tile.className=peak[j]>=3?'n3':peak[j]===2?'n2':'';
+   let hits=part.filter(g=>g.length>=2).map(letters);
+   tile.title='Move '+num(t)+' · '+(hits.length?hits.join(' / '):'No matches');
+   tile.setAttribute('aria-label',tile.title);
+   if(hits.length)events.push(t);
+   if(peak[j]===top&&chosen++<4)add('jump',t,hits.join(' / ')+' · '+num(t));
+ });
+ $('pairtitle').textContent='All '+links.length+' pairs recur';
+ links.forEach((p,j)=>steps.push(btn('pairbuttons',p.id+' · '+p.hits.length,()=>detail(j,true))));
+ detail(links.findIndex(p=>p.hits.includes(focus)),false);
+ display(focus);
+}
+samples.forEach((s,i)=>{
+ let name=i===0?'The unique quartet · 4 separate routes':s.tag==='Triple'?
+    'Triple '+String(s.id).padStart(2,'0')+' · '+s.f+' joint '+(s.f===1?'match':'matches')+' · '+s.c.map(xy).join('  '):
+    s.c.length+' distinct trajectories · '+s.p+' routes · '+s.f+' joint '+(s.f===1?'match':'matches');
+ $('preset').add(new Option(name,i));
+});
+$('preset').onchange=e=>selectGroup(Number(e.target.value));
+$('reset').onclick=()=>selectGroup(0);
+$('prev').onclick=()=>display(events.slice().reverse().find(t=>t<now)??events[events.length-1]);
+$('next').onclick=()=>display(events.find(t=>t>now)??events[0]);
+selectGroup(0);
+</script></body></html>
+

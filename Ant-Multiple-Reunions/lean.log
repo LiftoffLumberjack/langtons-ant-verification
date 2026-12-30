@@ -1,0 +1,13 @@
+Lean (version 4.37.1, x86_64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Checking GraphData
+Checking Meetings
+'Multiple.triples_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiple.checked' depends on axioms: [propext, Classical.choice]
+'Multiple.distinct_triples' depends on axioms: [propext, Classical.choice]
+'Multiple.finite_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiple.recurrent_count' depends on axioms: [propext, Classical.choice]
+'Multiple.joint_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiple.only_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiple.no_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiple.no_simultaneous_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+All nine graph theorem checks passed.

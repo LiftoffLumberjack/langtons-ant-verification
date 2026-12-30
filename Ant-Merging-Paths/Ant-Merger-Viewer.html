@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One path, two clocks · Langton’s ant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ef;color:#192b30;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:clamp(15px,4vw,36px)}
+header{font-size:12px;letter-spacing:.14em;font-weight:700;color:#526865;text-transform:uppercase}
+h1{font:500 clamp(31px,6vw,54px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:10px 0}
+p{margin:6px 0 16px;max-width:76ch}
+#grids{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.7vw,20px);margin:16px 0}
+article{border:1px solid #d6dcd6;border-top:4px solid var(--tone);background:#fff;border-radius:9px;overflow:hidden;padding:clamp(6px,1.7vw,17px)}
+h2{font-size:clamp(14px,2vw,19px);color:var(--tone);margin:0}
+small,footer{color:#526361;font-size:13px}
+.move{font-size:clamp(14px,2.4vw,22px);font-weight:640;margin-top:6px}
+.pose{font-size:clamp(12px,1.7vw,16px)}
+canvas{width:100%;display:block;margin:9px 0 7px;border:1px solid #d7dedc}
+#note{margin:10px 0 14px;min-height:3.2em}
+button{border-radius:6px;background:#fff;border:1px solid #bac8c4;color:inherit;font:600 14px system-ui;cursor:pointer;padding:8px 11px}
+button:hover{border-color:#196458}
+button[aria-pressed=true],#play{background:#17534d;color:white;border-color:#17534d}
+button:disabled{opacity:.4;cursor:default}
+nav,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+nav{margin:7px 0 0}
+.row{justify-content:space-between}
+#step{font-weight:680}
+input{width:100%;accent-color:#17534d;margin:12px 0;cursor:pointer}
+section{background:#e5ede8;border-radius:10px;padding:14px 16px}
+footer{padding-top:14px}
+#key{margin:0 0 14px;color:#465e5b;font-size:14px}
+@media(max-width:530px){small,footer{font-size:12px}button{font-size:12px;padding:7px}section{padding:10px}.pose{min-height:3em}#step{width:100%}#note{min-height:6em}}
+</style>
+</head>
+<body><main>
+<header>Langton’s ant &nbsp; / &nbsp; Family 124</header>
+<h1>One path, two clocks</h1>
+<p>Move one black square 16 spaces east. The eastern ant finds its mark 128 moves later, yet starts the same highway 560 moves earlier. Compare the two walks with that 560-move offset.</p>
+<div id="grids">
+<article style="--tone:#175ba3"><h2>Western start</h2><small>Mark (119, −276)</small><div class="move" id="t0"></div>
+<canvas id="c0" width="612" height="396" aria-label="Western board with incoming heading"></canvas><div class="pose" id="s0"></div></article>
+<article style="--tone:#a73b21"><h2>Eastern start</h2><small>Mark (135, −276)</small><div class="move" id="t1"></div>
+<canvas id="c1" width="612" height="396" aria-label="Eastern board with incoming heading"></canvas><div class="pose" id="s1"></div></article>
+</div>
+<div id="key">The grids show the same coordinates, north up. Each arrow shows the incoming heading. The gold outline marks the last square where the ants turn differently.</div>
+<section>
+<div class="row"><div id="step"></div><div class="row"><button id="prev" aria-label="Previous move">−1</button><button id="play">Play</button><button id="next" aria-label="Next move">+1</button></div></div>
+<input id="range" aria-label="Moves relative to merger" type="range" min="-48" max="2952" value="-1" step="1">
+<nav><button data-k="-2">Approach</button><button data-k="-1">Last difference</button><button data-k="0">Merger</button><button data-k="2744">Highway</button><button data-k="2848">104 later</button></nav>
+</section>
+<p id="note" aria-live="polite">Computing both walks from the initial boards…</p>
+<footer>Payden Miller · Independent researcher &nbsp; / &nbsp; Computation and viewer by OpenAI Codex<br>Both twelve-square starts are simulated locally from move zero. The display ends two periods after onset. This example illustrates the proof for all admissible pairs.</footer>
+<noscript>Enable JavaScript to simulate the two walks.</noscript>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), lo=-48, hi=2952;
+const seed=[[-3,-2],[-4,-2],[-5,-1],[-3,1],[-9,-6],[-8,-7],[-7,-8],[-6,-7],[-6,-6],[4,1],[0,6]];
+const at=(x,y)=>{if(Math.abs(x)>500||Math.abs(y)>500)throw Error('grid size');return (500-y)*1001+x+500};
+function walk(q,meeting){
+ const board=new Uint8Array(1001*1001), poses=[];
+ for(const [x,y] of seed.concat([[q,-276]]))board[at(x,y)]=1;
+ const dx=[0,1,0,-1],dy=[1,0,-1,0];
+ let x=0,y=0,h=0,first=-1;
+ for(let t=0;t<=meeting+hi;t++){
+   const z=at(x,y), c=board[z];
+   if(first<0&&x===q&&y===-276)first=t;
+   if(t>=meeting+lo)poses.push({x,y,h,c,z});
+   if(t===meeting+hi)break;
+   board[z]^=1;h=(h+(c?3:1))&3;x+=dx[h];y+=dy[h];
+ }
+ return {first,meeting,poses,board};
+}
+const walks=[walk(119,1597649),walk(135,1597089)];
+const pose=(j,k)=>walks[j].poses[k-lo];
+let last=-100;
+for(let k=lo;k<=hi;k++){
+ const a=pose(0,k),b=pose(1,k);
+ if(a.x!==b.x||a.y!==b.y||a.h!==b.h)last=k;
+ if(k>=0&&a.c!==b.c)throw Error('read mismatch');
+ if(k>=2744+104){
+   const v=pose(0,k-104);
+   if(a.x!==v.x-2||a.y!==v.y-2||a.h!==v.h)throw Error('highway mismatch');
+ }
+}
+if(last!==-1||walks[0].first!==1218785||walks[1].first!==1218913)throw Error('wrong clock');
+let index=hi, timer=null;
+const fmt=t=>t.toLocaleString('en-US'), sign=x=>String(x).replace('-','−');
+function render(k){
+ const a=pose(0,k), b=pose(1,k);
+ const midX=Math.round((a.x+b.x)/2),midY=Math.round((a.y+b.y)/2);
+ const cx=Math.abs(midX+174)<=6?-174:midX,cy=Math.abs(midY+274)<=4?-274:midY;
+ walks.forEach((w,j)=>{
+  for(let r=Math.min(index,k);r<Math.max(index,k);r++)w.board[pose(j,r).z]^=1;
+  let p=pose(j,k),g=$('c'+j).getContext('2d');
+  if(w.board[p.z]!==p.c)throw Error('board mismatch');
+  $('t'+j).textContent='Move '+fmt(w.meeting+k);
+  $('s'+j).textContent='('+sign(p.x)+', '+sign(p.y)+') · '+['North','East','South','West'][p.h]+(p.c?' · Black, turn left':' · White, turn right');
+  g.fillStyle='#dbe2e0';g.fillRect(0,0,612,396);
+  for(let i=-8;i<=8;i++)for(let v=-5;v<=5;v++){
+    let x=cx+i,y=cy+v,xx=(i+8)*36,yy=(5-v)*36;
+    g.fillStyle=w.board[at(x,y)]?'#1a2d34':'#fff';g.fillRect(xx+1,yy+1,35,35);
+    if(x===-174&&y===-274){g.strokeStyle='#d69b17';g.lineWidth=4;g.strokeRect(xx+2,yy+2,32,32)}
+  }
+  g.save();g.translate((p.x-cx+8.5)*36,(cy-p.y+5.5)*36);g.rotate(Math.PI*p.h/2);
+  g.beginPath();g.moveTo(0,-14);g.lineTo(12,11);g.lineTo(0,6);g.lineTo(-12,11);g.closePath();
+  g.lineWidth=2;g.strokeStyle='#fff';g.fillStyle=j?'#eb5424':'#287cde';g.fill();g.stroke();g.restore();
+ });
+ index=k;$('range').value=k;
+ $('step').textContent=k===0?'First shared pose of the permanent path':fmt(Math.abs(k))+' move'+(Math.abs(k)===1?'':'s')+(k<0?' before':' after')+' merger';
+ $('prev').disabled=k===lo;$('next').disabled=k===hi;
+ document.querySelectorAll('button[data-k]').forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.k===k)));
+ $('note').textContent=k<-1?'The ants are still approaching the last difference. Step forward to compare their positions and directions.':
+ k===-1?'Same square, opposite headings. One turns left on black and the other right on white. Both will step east.':
+ k===0?'Both ants now face east at (−173, −274). Every later position and heading agrees on these clocks. The highway is still 2,744 moves away.':
+ k<2744?'The two ants read the same colors along their route. They leave different colors on the gold square and never return to it. The highway begins in '+fmt(2744-k)+' moves.':
+ 'The highway starts at (−11, −290), facing west. From there, every 104 moves shift the path two squares west and two south.';
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function seek(k){stop();render(Math.min(hi,Math.max(lo,k)))}
+$('range').oninput=e=>seek(+e.target.value);
+document.querySelectorAll('button[data-k]').forEach(e=>e.onclick=()=>seek(+e.dataset.k));
+$('prev').onclick=()=>seek(index-1);$('next').onclick=()=>seek(index+1);
+$('play').onclick=()=>{if(timer!==null){stop();return}
+ if(index===hi)render(-5);
+ $('play').textContent='Pause';
+ timer=setInterval(()=>{render(index+1);if(index===hi||index===0||index===2744)stop()},100);
+};
+render(-1);
+</script></body></html>

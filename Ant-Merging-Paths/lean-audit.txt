@@ -1,0 +1,8 @@
+'Merge.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.copyPose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.exactMerge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Merge.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
